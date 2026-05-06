@@ -1,0 +1,1272 @@
+/* 1. Глобальные переменные и шрифты */
+:root {
+    --sidebar-width: 330px;
+    --primary-color: #5932ea;
+    --bg-color: #f9fbff;
+    --text-gray: #9197b3;
+}
+
+html {
+    font-size: 16px;
+    position: relative;
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-color);
+    display: flex;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.menu-toggle {
+    position: fixed;
+    top: 20px; /* Чуть больше отступ от верха */
+    left: 20px; /* Чуть больше отступ слева */
+
+    /* Эффект стекла */
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    /* Делаем границы чуть заметнее */
+    border: 1.5px solid rgba(89, 50, 234, 0.2);
+
+    /* Увеличиваем размеры */
+    padding: 12px 24px;
+    border-radius: 14px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--primary-color);
+    font-size: 16px;
+    font-weight: 600;
+
+    z-index: 1001;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.menu-toggle i {
+    font-size: 20px;
+}
+
+.menu-toggle:hover {
+    background: white;
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(89, 50, 234, 0.15);
+    border-color: var(--primary-color);
+}
+
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(4px);
+    z-index: 998;
+}
+
+.sidebar-overlay.active {
+    display: block;
+}
+
+/* 3. Сайдбар */
+.sidebar {
+    position: fixed;
+    left: calc(var(--sidebar-width) * -1);
+    top: 0;
+    width: var(--sidebar-width);
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border-right: 1px solid #eef2f6;
+    height: 100vh;
+    padding: 30px 20px;
+    box-sizing: border-box;
+    z-index: 999;
+}
+
+.sidebar.active {
+    left: 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 40px;
+    color: #333;
+}
+
+.logo i {
+    color: var(--primary-color);
+    font-size: 28px;
+}
+
+/* 4. Навигация */
+nav {
+    flex-grow: 1;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    padding: 14px 15px;
+    color: var(--text-gray);
+    text-decoration: none;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    transition: 0.3s;
+    font-weight: 500;
+}
+
+.nav-link i {
+    min-width: 35px;
+    font-size: 20px;
+}
+
+.nav-link:hover {
+    background-color: rgba(89, 50, 234, 0.05);
+    color: var(--primary-color);
+}
+
+.nav-link.active {
+    background-color: var(--primary-color);
+    color: #fff;
+    box-shadow: 0 10px 20px rgba(89, 50, 234, 0.2);
+}
+
+/* 5. Профиль */
+.profile-section {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid #f4f4f4;
+}
+
+.profile-img {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.profile-name {
+    font-weight: 600;
+    font-size: 14px;
+    color: #151D48;
+}
+
+.profile-role {
+    font-size: 12px;
+    color: var(--text-gray);
+}
+
+/* 6. Контент */
+.main-content {
+    flex-grow: 1;
+    padding: 80px 40px 40px 40px;
+    width: 100%;
+    transition: 0.3s;
+}
+
+/* Вспомогательные классы */
+.btn:focus, .form-control:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(89, 50, 234, 0.1);
+}
+
+/* --- WELCOME PAGE STYLES (ОБНОВЛЕННЫЙ) --- */
+
+.hero-card {
+    background: linear-gradient(135deg, #5932ea 0%, #7d5ef2 100%);
+    border-radius: 24px;
+    padding: 40px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 15px 35px rgba(89, 50, 234, 0.2);
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    max-width: 500px;
+    margin-bottom: 25px;
+}
+
+.highlight {
+    color: #ffd700;
+}
+
+.hero-image {
+    position: absolute; /* Позволяет иконке свободно плавать внутри карточки */
+    right: -20px; /* Немного выносим за правый край */
+    bottom: -10px; /* Немного притапливаем вниз */
+    opacity: 0.2; /* Делаем её полупрозрачной, как водяной знак */
+    pointer-events: none; /* Чтобы она не мешала нажимать кнопки, если перекроет их */
+}
+
+.hero-image i {
+    font-size: 180px; /* Возвращаем мощный размер */
+    transform: rotate(-15deg); /* Тот самый стильный наклон */
+    display: block;
+}
+
+.btn-primary-custom {
+    background: white;
+    color: var(--primary-color);
+    padding: 12px 25px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+    display: inline-block;
+}
+
+/* ГЛАВНЫЙ ГРИД (Чтобы всё было в один ряд) */
+.dashboard-grid {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+/* ЛЕВАЯ КОЛОНКА (Статистика) */
+.stats-side {
+    flex: 0 0 320px; /* Фиксируем ширину, чтобы не растягивались */
+    display: flex;
+    flex-direction: column;
+    gap: 22px; /* Отступ между карточками */
+}
+
+/* ПРАВАЯ КОЛОНКА (Курс) */
+.course-side {
+    flex: 1; /* Занимает всё остальное место */
+}
+
+/* СТИЛЬ КАРТОЧЕК СТАТИСТИКИ */
+.stat-card {
+    background: white;
+    padding: 24px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border: 1px solid #eef2f6;
+    transition: 0.3s;
+    flex: 1;
+}
+
+.stat-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.stat-icon.purple {
+    background: rgba(89, 50, 234, 0.1);
+    color: #5932ea;
+}
+
+.stat-icon.orange {
+    background: rgba(255, 151, 0, 0.1);
+    color: #ff9700;
+}
+
+.stat-icon.green {
+    background: rgba(0, 172, 79, 0.1);
+    color: #00ac4f;
+}
+
+.stat-info h4 {
+    margin: 0;
+    font-weight: 700;
+    color: #151D48;
+    font-size: 18px;
+}
+
+.stat-info p {
+    margin: 0;
+    color: var(--text-gray);
+    font-size: 13px;
+}
+
+/* БОЛЬШАЯ КАРТОЧКА КУРСА */
+.current-course-full {
+    background: white;
+    border-radius: 24px;
+    padding: 30px;
+    border: 1px solid #eef2f6;
+    height: 315px; /* Идеально под высоту 3-х карточек слева */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+}
+
+.status-badge {
+    background: rgba(89, 50, 234, 0.1);
+    color: var(--primary-color);
+    padding: 6px 14px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.instructor-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.instructor-box img {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+}
+
+.instructor-box p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--text-gray);
+}
+
+/* ПРОГРЕСС */
+.custom-progress-container {
+    width: 100%;
+    height: 10px;
+    background: #f0f2f5;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+.custom-progress-fill {
+    height: 100%;
+    background: var(--primary-color);
+    border-radius: 10px;
+}
+
+/* КАРУСЕЛЬ КУРСОВ */
+.coursesSwiper {
+    padding: 10px 5px 30px 5px;
+}
+
+.course-mini-card {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    border: 1px solid #eef2f6;
+    text-align: center;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.course-mini-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(89, 50, 234, 0.1);
+    border-color: var(--primary-color);
+}
+
+.course-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 15px;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Цвета для разных курсов */
+.csharp {
+    background: #f3e8ff;
+    color: #68217a;
+}
+
+.python {
+    background: #fffde7;
+    color: #3776ab;
+}
+
+.js {
+    background: #fff9e6;
+    color: #f7df1e;
+}
+
+.scratch {
+    background: #e3f2fd;
+    color: #855cd6;
+}
+
+.design {
+    background: #fce4ec;
+    color: #e91e63;
+}
+
+.course-icon i.fa-custom {
+    font-style: normal;
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+    letter-spacing: -1px;
+}
+
+.course-mini-card h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #151D48;
+    margin-bottom: 5px;
+}
+
+.course-mini-card p {
+    font-size: 13px;
+    color: var(--text-gray);
+    margin: 0;
+}
+
+/* СЕТКА ДОСТУПНЫХ КУРСОВ */
+.courses-grid {
+    display: flex;
+    flex-wrap: wrap; /* Разрешает перенос на новую строку */
+    gap: 20px; /* Расстояние между карточками */
+    width: 100%;
+}
+
+.course-mini-item {
+    flex: 1 1 calc(20% - 20px); /* 5 карточек в ряд на больших экранах */
+    min-width: 200px; /* Минимальная ширина, чтобы не сжимались в кашу */
+}
+
+.course-mini-card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 20px;
+    border: 1px solid #eef2f6;
+    text-align: center;
+    transition: 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.course-mini-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(89, 50, 234, 0.06);
+    border-color: var(--primary-color);
+}
+
+.course-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+/* Цвета иконок */
+.csharp {
+    background: #f3e8ff;
+    color: #68217a;
+    font-family: 'Poppins', sans-serif;
+}
+
+.python {
+    background: #fffde7;
+    color: #3776ab;
+}
+
+.js {
+    background: #fff9e6;
+    color: #f7df1e;
+}
+
+.scratch {
+    background: #e3f2fd;
+    color: #855cd6;
+}
+
+.design {
+    background: #fce4ec;
+    color: #e91e63;
+}
+
+.course-mini-card h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #151D48;
+    margin: 0 0 5px 0;
+}
+
+.course-mini-card p {
+    font-size: 12px;
+    color: var(--text-gray);
+    margin: 0;
+}
+
+.course-mini-card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: transform 0.2s;
+}
+
+.course-mini-card-link:hover {
+    transform: translateY(-5px);
+}
+
+.mini-progress {
+    width: 100%;
+    height: 4px;
+    background: #eee;
+    border-radius: 2px;
+    margin-top: 10px;
+    overflow: hidden;
+}
+
+.mini-progress-bar {
+    height: 100%;
+    background: var(--primary-color);
+}
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: 2px dashed #ddd;
+    background: transparent !important;
+}
+
+:root {
+    --primary: #5932ea;
+    --primary-hover: #4a28c7;
+    --bg-light: #f4f7fe;
+    --text-main: #1b1b2f;
+    --text-muted: #808191;
+}
+
+
+.auth-wrapper {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8f9ff;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+}
+
+/* Кнопка назад в стиле меню */
+.back-button {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    background: #ffffff;
+    border: 1px solid #ececf3;
+    border-radius: 12px;
+    color: #5932ea;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    transition: all 0.2s ease;
+    z-index: 10000;
+}
+
+.back-button:hover {
+    background: #f8f9ff;
+    transform: translateX(-5px);
+    color: #4a28c7;
+    box-shadow: 0 6px 15px rgba(89, 50, 234, 0.1);
+}
+
+/* Карточка */
+.auth-card {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.auth-logo {
+    width: 64px;
+    height: 64px;
+    background: #5932ea;
+    color: white;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin: 0 auto 20px;
+}
+
+.auth-header h2 {
+    font-size: 24px;
+    font-weight: 800;
+    color: #1b1b2f;
+    margin-bottom: 8px;
+}
+
+.auth-header p {
+    color: #808191;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.form-group-custom {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group-custom label {
+    font-weight: 700;
+    font-size: 13px;
+    color: #1b1b2f;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 16px;
+    color: #b2b2c2;
+    font-size: 16px;
+}
+
+/* Инпуты: убран серый фон, теперь идеально белый */
+.input-custom {
+    width: 100%;
+    padding: 14px 16px 14px 45px;
+    background: #ffffff;
+    border: 1.5px solid #ececf3;
+    border-radius: 12px;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.input-custom:focus {
+    border-color: #5932ea;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(89, 50, 234, 0.05);
+    outline: none;
+}
+
+/* Контейнер для ссылки "Забыли пароль?" под инпутом */
+.form-helper {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 8px;
+}
+
+.forgot-link {
+    font-size: 12px;
+    color: #808191;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.forgot-link:hover {
+    color: #5932ea;
+    text-decoration: underline;
+}
+
+/* Кнопка входа */
+.btn-auth-submit {
+    width: 100%;
+    padding: 16px;
+    background: #5932ea;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 10px;
+}
+
+.btn-auth-submit:hover {
+    background: #4a28c7;
+}
+
+.auth-footer {
+    margin-top: 25px;
+    font-size: 14px;
+    color: #808191;
+}
+
+.auth-footer a {
+    color: #5932ea;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* Разрешаем карточке сжиматься на мобилках и добавляем внутренний скролл только если экран совсем крошечный */
+@media (max-height: 700px) {
+    .auth-wrapper {
+        align-items: flex-start;
+        overflow-y: auto;
+        padding-top: 50px;
+        padding-bottom: 50px;
+    }
+}
+
+/* Контейнер для ошибки */
+.auth-alert {
+    background: #fff5f5; /* Очень светлый красный */
+    border: 1px solid #ffdbdb;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #e03131; /* Насыщенный красный для текста */
+    font-size: 13px;
+    font-weight: 600;
+    animation: fadeIn 0.3s ease; /* Плавное появление */
+}
+
+.auth-alert i {
+    font-size: 16px;
+}
+
+/* Убираем стандартные стили списка Validation Summary */
+.auth-alert ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.auth-alert li {
+    margin: 0;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Сетка курсов */
+.courses-container {
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+/* Карточка курса */
+.course-card {
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border: 1px solid #ececf3;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.course-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(89, 50, 234, 0.1);
+    border-color: #5932ea;
+}
+
+/* Изображение курса */
+.course-image {
+    height: 180px;
+    background: #f0f0f7;
+    position: relative;
+    overflow: hidden;
+}
+
+.course-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.course-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #5932ea;
+}
+
+/* Контент карточки */
+.course-content {
+    padding: 20px;
+    flex-grow: 1;
+}
+
+.course-category {
+    font-size: 12px;
+    color: #808191;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.course-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #1b1b2f;
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+
+.course-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #808191;
+    font-size: 14px;
+}
+
+/* Футер карточки */
+.course-footer {
+    padding: 20px;
+    border-top: 1px solid #f8f9ff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.course-price {
+    font-size: 20px;
+    font-weight: 800;
+    color: #5932ea;
+}
+
+.btn-enroll {
+    padding: 10px 20px;
+    background: #f8f9ff;
+    color: #5932ea;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.2s;
+}
+
+.btn-enroll:hover {
+    background: #5932ea;
+    color: white;
+}
+
+/* Главный контейнер, чтобы сайдбар был слева, а контент справа */
+.courses-page-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    padding: 40px 20px;
+    max-width: 1400px;
+    margin: 0; /* Убираем авто-центрирование, если хочешь ближе к краю */
+}
+
+/* Сайдбар */
+.courses-sidebar {
+    width: 320px;
+    flex-shrink: 0;
+}
+
+.sidebar-sticky {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 24px;
+    border: 1px solid #ececf3;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+}
+
+/* Поиск с лупой внутри */
+.search-minimal {
+    position: relative;
+    display: flex;
+    margin-top: 10px;
+    align-items: center;
+}
+
+.search-minimal i {
+    position: absolute;
+    left: 15px;
+    color: #a0a0b0;
+    z-index: 5;
+}
+
+.input-minimal {
+    width: 100%;
+    box-sizing: border-box; /* Важно: чтобы padding не расширял инпут */
+    padding: 12px 12px 12px 42px !important;
+    border: 1px solid #f0f0f5;
+    border-radius: 12px;
+    background: #fcfcff;
+    outline: none;
+}
+
+/* Сетка цен (От и До) */
+.price-inputs-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Ровно пополам */
+    gap: 12px;
+    width: 100%;
+}
+
+.price-input-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.price-input-box span {
+    position: absolute;
+    left: 12px;
+    color: #a0a0b0;
+    font-size: 14px;
+}
+
+.price-input-box input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 10px 12px 28px !important;
+    border-radius: 12px;
+    border: 1px solid #f0f0f5;
+    background: #fcfcff;
+}
+
+.btn-apply-filters {
+    width: 100%; /* Растягиваем на всю ширину сайдбара */
+    background: #5932ea; /* Твой фирменный фиолетовый */
+    color: white; /* Белый текст */
+    border: none; /* Убираем стандартную рамку */
+    padding: 14px; /* Делаем кнопку "пухлой" и удобной */
+    border-radius: 12px; /* Скругляем углы как у инпутов */
+    font-size: 16px; /* Крупный читабельный шрифт */
+    font-weight: 700; /* Жирный текст */
+    cursor: pointer; /* Курсор пальчика при наведении */
+    margin-top: 10px; /* Отступ от полей цены */
+    transition: all 0.3s ease; /* Плавная анимация при наведении */
+}
+
+.btn-apply-filters:hover {
+    background: #4a29c7; /* Чуть темнее при наведении */
+    transform: translateY(-1px); /* Легкий эффект приподнятости */
+    box-shadow: 0 4px 12px rgba(89, 50, 234, 0.2); /* Мягкое свечение */
+}
+
+.btn-apply-filters:active {
+    transform: translateY(0); /* Эффект нажатия */
+}
+
+/* Кнопка сброса */
+.btn-clear-all {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin-top: 15px;
+    color: #808191;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.btn-clear-all:hover {
+    color: #5932ea;
+    text-decoration: underline;
+}
+
+/* Радио-кнопки (Level) */
+.level-option label {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    background: #fcfcff;
+    border: 1px solid #f0f0f5;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-bottom: 8px;
+    font-weight: 500;
+    text-align: left;
+    color: #4b4b5f;
+    transition: all 0.2s ease;
+}
+
+.level-option input[type="radio"] {
+    display: none;
+}
+
+.level-option input:checked + label {
+    background: #5932ea;
+    color: white;
+    border-color: #5932ea;
+}
+
+.sidebar-group {
+    margin-bottom: 30px; /* Увеличили с 20px до 30px для разделения зон */
+}
+
+.level-selector {
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+.sidebar-group label {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.sidebar-title {
+    font-weight: bolder;
+    font-size: 20px;
+}
+
+/* Контейнер для позиционирования меню */
+.profile-dropdown-container {
+    position: relative;
+    width: 100%;
+}
+
+/* Кнопка-триггер */
+.profile-trigger {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    text-align: left;
+}
+
+.profile-trigger:hover {
+    background: rgba(89, 50, 234, 0.05);
+}
+
+.profile-arrow {
+    margin-left: auto;
+    font-size: 12px;
+    color: #a0a0b0;
+    transition: transform 0.3s ease;
+}
+
+/* Всплывающее меню */
+.profile-floating-menu {
+    display: none; /* Скрыто по умолчанию */
+    position: absolute;
+    bottom: calc(100% + 15px); /* Появляется НАД профилем */
+    left: 0;
+    width: 100%;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border: 1px solid #f0f0f5;
+    padding: 8px;
+    z-index: 1000;
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Элементы меню */
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    text-decoration: none;
+    color: #4b4b5f;
+    font-size: 14px;
+    border-radius: 10px;
+    transition: 0.2s;
+
+    /* ИСПРАВЛЕНИЕ: */
+    width: 100%; /* Занимать всю ширину родителя */
+    box-sizing: border-box; /* Пэддинги больше не расширяют элемент наружу */
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.menu-item:hover {
+    background: #f9f7ff;
+    color: #5932ea;
+}
+
+.menu-item i {
+    width: 20px;
+    font-size: 16px;
+}
+
+.menu-divider {
+    height: 1px;
+    background: #f0f0f5;
+    margin: 8px 0;
+}
+
+.logout-link {
+    color: #e03131 !important;
+}
+
+.logout-link:hover {
+    background: #fff5f5 !important;
+}
+
+.profile-img {
+    margin-right: 10px;
+}
+
+.confirm-modal-overlay {
+    display: none; /* Скрыто */
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px); /* Размытие фона */
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+}
+
+.confirm-modal {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    animation: modalScale 0.2s ease-out;
+}
+
+@keyframes modalScale {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.modal-icon {
+    width: 60px;
+    height: 60px;
+    background: #fff5f5;
+    color: #e03131;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin: 0 auto 20px;
+}
+
+.confirm-modal h3 { margin-bottom: 10px; color: #1b1b2f; }
+.confirm-modal p { color: #808191; margin-bottom: 25px; }
+
+.modal-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.modal-buttons button {
+    flex: 1;
+    padding: 12px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: 0.2s;
+}
+
+.btn-cancel { background: #f0f0f5; color: #4b4b5f; }
+.btn-cancel:hover { background: #e2e2e9; }
+
+.btn-confirm { background: #e03131; color: white; }
+.btn-confirm:hover { background: #c92a2a; }
+

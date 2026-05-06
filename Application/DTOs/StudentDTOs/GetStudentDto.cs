@@ -7,5 +7,6 @@ public class GetStudentDto
     public string LastName { get; set; } = null!;
     public string Address { get; set; } = null!;
     public string? AvatarUrl { get; set; }
+    public string? Bio { get; set; }
     public string Email { get; set; } = null!;      // из ApplicationUser
 }

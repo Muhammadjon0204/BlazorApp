@@ -49,6 +49,7 @@ public class StudentRepository(AppDbContext context) : IStudentRepository
     public async Task<Student?> GetByUserIdAsync(int userId)
     {
         return await context.Students
+            .Include(s => s.User)
             .FirstOrDefaultAsync(s => s.UserId == userId);
     }
 }

@@ -1,0 +1,71 @@
+﻿@model List<MvcApp.Areas.Admin.Controllers.InstructorListVm>
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Инструкторы";
+}
+
+<div class="admin-page-head">
+    <div>
+        <h2>Инструкторы</h2>
+        <p>Список преподавателей, их курсы, студенты и уроки.</p>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="admin-empty">
+        <div class="admin-empty-icon">
+            <i class="fa-solid fa-chalkboard-user"></i>
+        </div>
+
+        <h3>Инструкторов пока нет</h3>
+        <p>Назначьте пользователю роль Instructor, чтобы он появился здесь.</p>
+    </div>
+}
+else
+{
+    <div class="instructors-grid">
+        @foreach (var instructor in Model)
+        {
+            <article class="instructor-card">
+                <div class="instructor-card-top">
+                    <div class="instructor-avatar">
+                        @instructor.FullName.Substring(0, 1).ToUpper()
+                    </div>
+
+                    <div>
+                        <h3>@instructor.FullName</h3>
+                        <p>@instructor.Email</p>
+                    </div>
+                </div>
+
+                <div class="instructor-stats">
+                    <div>
+                        <strong>@instructor.CoursesCount</strong>
+                        <span>Курсы</span>
+                    </div>
+
+                    <div>
+                        <strong>@instructor.StudentsCount</strong>
+                        <span>Студенты</span>
+                    </div>
+
+                    <div>
+                        <strong>@instructor.LessonsCount</strong>
+                        <span>Уроки</span>
+                    </div>
+                </div>
+
+                <a asp-area="Admin"
+                   asp-controller="Instructors"
+                   asp-action="Details"
+                   asp-route-id="@instructor.Id"
+                   class="instructor-details-btn">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    Открыть профиль
+                </a>
+            </article>
+        }
+    </div>
+}

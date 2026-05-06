@@ -1,0 +1,236 @@
+﻿@inject NavigationManager Navigation
+@inject BlazorApp.ApiServices.Auth.AuthStateService AuthState
+@inject BlazorApp.ApiServices.Students.StudentProfileApiService StudentProfileApi
+@inject BlazorApp.ApiServices.Students.ProfileStateService ProfileState
+@implements IDisposable
+
+<aside class="student-sidebar">
+    <div class="student-sidebar-inner">
+
+        <div class="student-brand">
+            <div class="brand-mark">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/>
+                    <path d="M6 10.5V16c0 2 2.7 3.5 6 3.5s6-1.5 6-3.5v-5.5"/>
+                </svg>
+            </div>
+
+            <div class="brand-text">
+                <h2>OnlineCourse</h2>
+                <span>Student Workspace</span>
+            </div>
+        </div>
+
+        <div class="menu-label">Навигация</div>
+
+        <nav class="student-menu">
+            
+            <NavLink href="/student/profile" class="student-link">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/>
+                        <path d="M4 21a8 8 0 0 1 16 0"/>
+                    </svg>
+                </span>
+                <span>Профиль</span>
+            </NavLink>
+            
+            <NavLink href="/student/courses" class="student-link">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4Z"/>
+                        <path d="M8 8h8M8 12h6"/>
+                    </svg>
+                </span>
+                <span>Все курсы</span>
+            </NavLink>
+
+            <NavLink href="/student/my-courses" class="student-link">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H20v14H6.5A2.5 2.5 0 0 0 4 20.5v-14Z"/>
+                        <path d="m9 12 2 2 4-5"/>
+                    </svg>
+                </span>
+                <span>Мои курсы</span>
+            </NavLink>
+
+            <NavLink href="/student/my-lessons" class="student-link">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M5 5.5A2.5 2.5 0 0 1 7.5 3h9A2.5 2.5 0 0 1 19 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 18.5v-13Z"/>
+                        <path d="m10 9 5 3-5 3V9Z"/>
+                    </svg>
+                </span>
+                <span>Мои уроки</span>
+            </NavLink>
+
+        </nav>
+
+        <div class="student-account-wrap">
+            @if (_accountOpen)
+            {
+                <div class="account-dropdown">
+                    <button @onclick="GoToProfile">
+                        <span class="dropdown-icon">
+                            <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+                        </span>
+                        Мой профиль
+                    </button>
+
+                    <button @onclick="GoToSettings">
+                        <span class="dropdown-icon">
+                            <svg viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.8 1.8 0 0 0 .36 1.98l.04.04a2 2 0 1 1-2.83 2.83l-.04-.04a1.8 1.8 0 0 0-1.98-.36 1.8 1.8 0 0 0-1.1 1.66V21a2 2 0 1 1-4 0v-.06a1.8 1.8 0 0 0-1.1-1.66 1.8 1.8 0 0 0-1.98.36l-.04.04a2 2 0 1 1-2.83-2.83l.04-.04A1.8 1.8 0 0 0 4.6 15a1.8 1.8 0 0 0-1.66-1.1H3a2 2 0 1 1 0-4h.06A1.8 1.8 0 0 0 4.72 8.8a1.8 1.8 0 0 0-.36-1.98l-.04-.04A2 2 0 1 1 7.15 3.95l.04.04a1.8 1.8 0 0 0 1.98.36h.02A1.8 1.8 0 0 0 10.3 2.7V3a2 2 0 1 1 4 0v-.06a1.8 1.8 0 0 0 1.1 1.66 1.8 1.8 0 0 0 1.98-.36l.04-.04a2 2 0 1 1 2.83 2.83l-.04.04a1.8 1.8 0 0 0-.36 1.98v.02A1.8 1.8 0 0 0 21.3 10H21a2 2 0 1 1 0 4h.06A1.8 1.8 0 0 0 19.4 15Z"/></svg>
+                        </span>
+                        Настройки
+                    </button>
+
+                    <div class="dropdown-line"></div>
+
+                    <button class="danger" @onclick="OpenLogoutModal">                        <span class="dropdown-icon">
+                            <svg viewBox="0 0 24 24"><path d="M10 17 15 12l-5-5"/><path d="M15 12H3"/><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/></svg>
+                        </span>
+                        Выйти из аккаунта
+                    </button>
+                </div>
+            }
+
+            <button class="student-account" @onclick="ToggleAccount">
+                <div class="account-avatar account-avatar-img">
+                    @if (!string.IsNullOrWhiteSpace(_avatarUrl))
+                    {
+                        <img src="@BlazorApp.ApiServices.Students.StudentProfileApiService.BuildFileUrl(_avatarUrl)" alt="Avatar" />
+                    }
+                    else
+                    {
+                        <span>@GetInitial()</span>
+                    }
+                </div>
+                <div class="account-info">
+                    <strong>@_fullName</strong>
+                    <small>@_email</small>
+                </div>
+
+                <span class="account-chevron">
+                    <svg viewBox="0 0 24 24">
+                        <path d="m6 9 6 6 6-6"/>
+                    </svg>
+                </span>
+            </button>
+        </div>
+    </div>
+    
+    @if (_showLogoutModal)
+    {
+        <div class="logout-modal-backdrop">
+            <div class="logout-modal">
+                <div class="logout-modal-icon">↪</div>
+
+                <h3>Выйти из аккаунта?</h3>
+                <p>После выхода вам нужно будет снова войти в систему.</p>
+
+                <div class="logout-modal-actions">
+                    <button class="cancel" @onclick="CloseLogoutModal">Отмена</button>
+                    <button class="confirm" @onclick="LogoutAsync">Выйти</button>
+                </div>
+            </div>
+        </div>
+    }
+    
+    
+</aside>
+
+@code {
+    private string? _avatarUrl;
+    private bool _accountOpen;
+    private string _fullName = "Студент";
+    private string _email = "Активный аккаунт";
+    private bool _showLogoutModal;
+
+    protected override async Task OnInitializedAsync()
+    {
+        ProfileState.OnChange += HandleProfileChanged;
+
+        if (ProfileState.CurrentProfile != null)
+        {
+            ApplyProfile(ProfileState.CurrentProfile);
+            return;
+        }
+
+        var result = await StudentProfileApi.GetMeAsync();
+
+        if (result?.IsSuccess == true && result.Data != null)
+        {
+            ProfileState.SetProfile(result.Data);
+            ApplyProfile(result.Data);
+        }
+        else
+        {
+            _fullName = await AuthState.GetFullNameAsync() ?? "Студент";
+            _email = await AuthState.GetEmailAsync() ?? "Активный аккаунт";
+        }
+    }
+    
+    private string GetInitial()
+    {
+        return string.IsNullOrWhiteSpace(_fullName)
+            ? "S"
+            : _fullName.Trim()[0].ToString().ToUpper();
+    }
+    
+    private void ToggleAccount()
+    {
+        _accountOpen = !_accountOpen;
+    }
+
+    private void GoToProfile()
+    {
+        _accountOpen = false;
+        Navigation.NavigateTo("/student/profile");
+    }
+
+    private void GoToSettings()
+    {
+        _accountOpen = false;
+        Navigation.NavigateTo("/student/settings");
+    }
+
+    private void OpenLogoutModal()
+    {
+        _accountOpen = false;
+        _showLogoutModal = true;
+    }
+
+    private void CloseLogoutModal()
+    {
+        _showLogoutModal = false;
+    }
+    
+    private async Task LogoutAsync()
+    {
+        await AuthState.LogoutAsync();
+        Navigation.NavigateTo("/login", true);
+    }
+
+    private void HandleProfileChanged()
+    {
+        if (ProfileState.CurrentProfile != null)
+        {
+            ApplyProfile(ProfileState.CurrentProfile);
+            InvokeAsync(StateHasChanged);
+        }
+    }
+
+    private void ApplyProfile(BlazorApp.Models.Students.GetStudentDto profile)
+    {
+        _fullName = profile.FullName;
+        _email = profile.Email;
+        _avatarUrl = profile.AvatarUrl;
+    }
+
+    public void Dispose()
+    {
+        ProfileState.OnChange -= HandleProfileChanged;
+    }
+
+}

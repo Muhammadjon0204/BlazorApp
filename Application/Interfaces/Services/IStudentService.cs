@@ -10,4 +10,6 @@ public interface IStudentService
     Task<Result<GetStudentDto>> AddAsync(AddStudentDto dto);
     Task<Result<GetStudentDto>> UpdateAsync(int id, UpdateStudentDto dto);
     Task<Result<bool>> DeleteAsync(int id);
+    Task<Result<GetStudentDto>> GetByUserIdAsync(int userId);
+    Task<Result<GetStudentDto>> UpdateByUserIdAsync(int userId, UpdateStudentDto dto);
 }

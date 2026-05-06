@@ -1,0 +1,94 @@
+﻿@page "/login"
+@using BlazorApp.Models.Auth
+@using BlazorApp.ApiServices.Auth
+@inject AuthApiService AuthApiService
+@inject NavigationManager Navigation
+@inject AuthStateService AuthStateService
+@layout AuthLayout
+
+
+
+<PageTitle>Login - LMS Academy</PageTitle>
+
+<div class="auth-page">
+    <button class="auth-back" @onclick="GoBack">← Назад</button>
+
+    <div class="auth-card">
+        <div class="auth-logo">🎓</div>
+
+        <h1 class="auth-title">С возвращением!</h1>
+        <p class="auth-subtitle">Войдите, чтобы продолжить обучение</p>
+
+        <EditForm Model="_model" OnValidSubmit="LoginAsync">
+            <DataAnnotationsValidator />
+
+            <div class="form-group">
+                <label class="form-label">Email</label>
+                <div class="input-wrap">
+                    <span class="input-icon">✉</span>
+                    <InputText class="auth-input" @bind-Value="_model.Email" placeholder="example@mail.com" />
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Пароль</label>
+                <div class="input-wrap">
+                    <span class="input-icon">🔒</span>
+                    <InputText class="auth-input" type="password" @bind-Value="_model.Password" placeholder="Введите пароль" />
+                </div>
+            </div>
+
+            <div class="auth-row">
+                <a class="auth-forgot" href="/forgot-password">Забыли пароль?</a>
+            </div>
+
+            <button class="auth-btn" type="submit">
+                Войти в систему →
+            </button>
+        </EditForm>
+
+        <div class="auth-footer">
+            Нет аккаунта?
+            <a class="auth-link" href="/register">Создать профиль</a>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(_message))
+        {
+            <div class="auth-message">@_message</div>
+        }
+    </div>
+</div>
+
+@code {
+    private LoginDto _model = new();
+    private string? _message;
+
+    private async Task LoginAsync()
+    {
+        _message = null;
+
+        var result = await AuthApiService.LoginAsync(_model);
+
+        if (result == null || !result.IsSuccess || result.Data == null)
+        {
+            _message = result?.Error ?? result?.Message ?? "Неверный email или пароль";
+            return;
+        }
+
+        await AuthStateService.SaveAuthAsync(result.Data);
+
+        var role = result.Data.Role;
+
+        if (role == "Admin")
+            Navigation.NavigateTo("/admin/dashboard");
+        else if (role == "Instructor")
+            Navigation.NavigateTo("/instructor/dashboard");
+        else
+            Navigation.NavigateTo("/student/dashboard");
+    }
+
+    private void GoBack()
+    {
+        Navigation.NavigateTo("/");
+    }
+}

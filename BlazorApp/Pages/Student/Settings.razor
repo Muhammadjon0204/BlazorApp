@@ -1,0 +1,326 @@
+﻿@page "/student/settings"
+@layout StudentLayout
+
+@using BlazorApp.Models.Auth
+@inject BlazorApp.ApiServices.Auth.AuthStateService AuthState
+@inject BlazorApp.ApiServices.Auth.AuthApiService AuthApi
+@inject NavigationManager Navigation
+@using BlazorApp.Models.Students
+@using BlazorApp.ApiServices.Students
+@using Microsoft.AspNetCore.Components.Forms
+@inject StudentProfileApiService StudentProfileApi
+@inject BlazorApp.ApiServices.Students.ProfileStateService ProfileState
+
+
+
+<PageTitle>Настройки - LMS Academy</PageTitle>
+
+<section class="settings-page">
+    <div class="settings-hero">
+        <div>
+            <span>Управление аккаунтом</span>
+            <h1>Настройки</h1>
+            <p>Изменяйте профиль, безопасность и параметры аккаунта.</p>
+        </div>
+
+        <button @onclick="GoToProfile">Мой профиль</button>
+    </div>
+
+    <div class="settings-grid">
+        <div class="settings-card profile-settings-card">
+            <div class="settings-card-header">
+                <div>
+                    <span>Профиль</span>
+                    <h2>Личная информация</h2>
+                </div>
+            </div>
+
+            <EditForm Model="_studentModel" OnValidSubmit="UpdateProfileAsync">
+                <div class="settings-profile-row enhanced">
+                    <div class="settings-avatar image-avatar">
+                        @if (!string.IsNullOrWhiteSpace(_avatarPreviewUrl))
+                        {
+                            <img src="@_avatarPreviewUrl" alt="Avatar preview"/>
+                        }
+                        else if (!string.IsNullOrWhiteSpace(_student?.AvatarUrl))
+                        {
+                            <img src="@StudentProfileApiService.BuildFileUrl(_student.AvatarUrl)" alt="Avatar"/>
+                        }
+                        else
+                        {
+                            <span>@_initial</span>
+                        }
+                    </div>
+
+                    <div class="avatar-upload-area">
+                        <h3>@_fullName</h3>
+                        <p>@_email</p>
+
+                        <label class="avatar-upload-btn">
+                            Загрузить фото
+                            <InputFile OnChange="OnAvatarSelected" accept="image/png,image/jpeg,image/jpg"/>
+                        </label>
+
+                        <small>PNG/JPG, максимум 5MB</small>
+                    </div>
+                </div>
+
+                <div class="settings-form">
+                    <div class="settings-two-cols">
+                        <div class="settings-field">
+                            <label>Имя</label>
+                            <input value="@(_student?.FirstName ?? "")" disabled />
+                        </div>
+
+                        <div class="settings-field">
+                            <label>Фамилия</label>
+                            <input value="@(_student?.LastName ?? "")" disabled />
+                        </div>
+                    </div>
+
+                    <div class="settings-field">
+                        <label>Адрес</label>
+                        <InputText @bind-Value="_studentModel.Address" placeholder="Введите адрес"/>
+                    </div>
+
+                    <div class="settings-field">
+                        <label>Биография</label>
+
+                        <InputTextArea
+                            class="settings-textarea"
+                            @bind-Value="_studentModel.Bio"
+                            placeholder="Расскажите немного о себе..." />
+                    </div>
+                    
+                    <div class="settings-field">
+                        <label>Email</label>
+                        <input value="@_email" disabled/>
+                    </div>
+
+                    <button class="settings-primary-btn" type="submit">
+                        Сохранить изменения
+                    </button>
+
+                    @if (!string.IsNullOrWhiteSpace(_profileMessage))
+                    {
+                        <div class="@_profileMessageClass">@_profileMessage</div>
+                    }
+                </div>
+            </EditForm>
+        </div>
+
+        <div class="settings-card security-settings-card">
+            <div class="settings-card-header">
+                <div>
+                    <span>Безопасность</span>
+                    <h2>Смена пароля</h2>
+                </div>
+            </div>
+
+            <EditForm Model="_passwordModel" OnValidSubmit="ChangePasswordAsync">
+                <div class="settings-form">
+                    <div class="settings-field">
+                        <label>Текущий пароль</label>
+                        <InputText type="password" @bind-Value="_passwordModel.OldPassword"
+                                   placeholder="Введите текущий пароль"/>
+                    </div>
+
+                    <div class="settings-field">
+                        <label>Новый пароль</label>
+                        <InputText type="password" @bind-Value="_passwordModel.NewPassword"
+                                   placeholder="Введите новый пароль"/>
+                    </div>
+
+                    <div class="settings-field">
+                        <label>Повторите пароль</label>
+                        <InputText type="password" @bind-Value="_passwordModel.ConfirmNewPassword"
+                                   placeholder="Повторите новый пароль"/>
+                    </div>
+
+                    <button class="settings-primary-btn" type="submit">
+                        Изменить пароль
+                    </button>
+
+                    @if (!string.IsNullOrWhiteSpace(_passwordMessage))
+                    {
+                        <div class="@_passwordMessageClass">@_passwordMessage</div>
+                    }
+                </div>
+            </EditForm>
+        </div>
+    </div>
+
+    <div class="settings-bottom-grid">
+        <div class="settings-card account-status-card">
+            <span>Статус аккаунта</span>
+            <h2>Активный</h2>
+            <p>Ваш аккаунт авторизован и готов для прохождения курсов.</p>
+
+            <div class="status-list">
+                <div>
+                    <b>Роль</b>
+                    <strong>@_role</strong>
+                </div>
+                <div>
+                    <b>Email</b>
+                    <strong>@_email</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="settings-card danger-card">
+            <span>Выход</span>
+            <h2>Выйти из аккаунта</h2>
+            <p>После выхода вам нужно будет снова пройти авторизацию.</p>
+
+            <button class="danger-action" @onclick="OpenLogoutModal">
+                Выйти из аккаунта
+            </button>
+        </div>
+    </div>
+
+    @if (_showLogoutModal)
+    {
+        <div class="logout-modal-backdrop">
+            <div class="logout-modal">
+                <div class="logout-modal-icon">↪</div>
+
+                <h3>Выйти из аккаунта?</h3>
+                <p>После выхода вы будете перенаправлены на страницу входа.</p>
+
+                <div class="logout-modal-actions">
+                    <button class="cancel" @onclick="CloseLogoutModal">Отмена</button>
+                    <button class="confirm" @onclick="LogoutAsync">Выйти</button>
+                </div>
+            </div>
+        </div>
+    }
+</section>
+
+@code {
+    private string _fullName = "Студент";
+    private string _email = "";
+    private string _role = "Student";
+    private string _initial = "S";
+
+    private GetStudentDto? _student;
+    private UpdateStudentDto _studentModel = new();
+    private IBrowserFile? _selectedAvatar;
+    private string? _avatarPreviewUrl;
+    private string? _profileMessage;
+    private string _profileMessageClass = "settings-message";
+
+    private bool _showLogoutModal;
+    private string? _passwordMessage;
+    private string _passwordMessageClass = "settings-message";
+
+    private ChangePasswordDto _passwordModel = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        _role = await AuthState.GetRoleAsync() ?? "Student";
+
+        await LoadProfileAsync();
+
+        _passwordModel.Email = _email;
+    }
+
+    private async Task LoadProfileAsync()
+    {
+        var result = await StudentProfileApi.GetMeAsync();
+
+        if (result == null || !result.IsSuccess || result.Data == null)
+            return;
+
+        _student = result.Data;
+        ProfileState.SetProfile(_student);
+
+        _fullName = _student.FullName;
+        _email = _student.Email;
+        _initial = string.IsNullOrWhiteSpace(_fullName)
+            ? "S"
+            : _fullName.Trim()[0].ToString().ToUpper();
+
+        _studentModel = new UpdateStudentDto
+        {
+            Address = _student.Address,
+            Bio = _student.Bio
+        };
+    }
+
+
+    private async Task ChangePasswordAsync()
+    {
+        _passwordMessage = null;
+
+        var result = await AuthApi.ChangePasswordAsync(_passwordModel);
+
+        if (result == null || !result.IsSuccess)
+        {
+            _passwordMessage = result?.Message ?? result?.Error ?? "Не удалось изменить пароль.";
+            _passwordMessageClass = "settings-message error";
+            return;
+        }
+
+        _passwordMessage = result.Message ?? "Пароль успешно изменён.";
+        _passwordMessageClass = "settings-message success";
+
+        _passwordModel = new ChangePasswordDto { Email = _email };
+    }
+
+    private async Task OnAvatarSelected(InputFileChangeEventArgs e)
+    {
+        _selectedAvatar = e.File;
+
+        var buffer = new byte[_selectedAvatar.Size];
+        await _selectedAvatar.OpenReadStream(5 * 1024 * 1024).ReadAsync(buffer);
+
+        _avatarPreviewUrl =
+            $"data:{_selectedAvatar.ContentType};base64,{Convert.ToBase64String(buffer)}";
+    }
+
+    private async Task UpdateProfileAsync()
+    {
+        _profileMessage = null;
+
+        var result = await StudentProfileApi.UpdateMeAsync(_studentModel, _selectedAvatar);
+
+        if (result == null || !result.IsSuccess || result.Data == null)
+        {
+            _profileMessage = result?.Message ?? result?.Error ?? "Не удалось обновить профиль.";
+            _profileMessageClass = "settings-message error";
+            return;
+        }
+
+        await LoadProfileAsync();
+        
+        _profileMessage = result.Message ?? "Профиль успешно обновлён.";
+        _profileMessageClass = "settings-message success";
+        _selectedAvatar = null;
+        _avatarPreviewUrl = null;
+
+        await LoadProfileAsync();
+    }
+
+    private void GoToProfile()
+    {
+        Navigation.NavigateTo("/student/profile");
+    }
+
+    private void OpenLogoutModal()
+    {
+        _showLogoutModal = true;
+    }
+
+    private void CloseLogoutModal()
+    {
+        _showLogoutModal = false;
+    }
+
+    private async Task LogoutAsync()
+    {
+        await AuthState.LogoutAsync();
+        Navigation.NavigateTo("/login", true);
+    }
+
+}

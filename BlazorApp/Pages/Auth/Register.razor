@@ -1,0 +1,91 @@
+﻿@page "/register"
+@using BlazorApp.Models.Auth
+@using BlazorApp.ApiServices.Auth
+@inject AuthApiService AuthApiService
+@inject NavigationManager Navigation
+@inject AuthStateService AuthState
+@layout AuthLayout
+
+
+
+<PageTitle>Register - LMS Academy</PageTitle>
+
+<div class="auth-page">
+    <button class="auth-back" @onclick="GoBack">← Назад</button>
+
+    <div class="auth-card">
+        <div class="auth-logo">🚀</div>
+
+        <h1 class="auth-title">Создать профиль</h1>
+        <p class="auth-subtitle">Начните обучение в LMS Academy</p>
+
+        <EditForm Model="_model" OnValidSubmit="RegisterAsync">
+            <DataAnnotationsValidator />
+
+            <div class="form-group">
+                <label class="form-label">Полное имя</label>
+                <div class="input-wrap">
+                    <span class="input-icon">👤</span>
+                    <InputText class="auth-input" @bind-Value="_model.FullName" placeholder="Введите имя" />
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Email</label>
+                <div class="input-wrap">
+                    <span class="input-icon">✉</span>
+                    <InputText class="auth-input" @bind-Value="_model.Email" placeholder="example@mail.com" />
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Пароль</label>
+                <div class="input-wrap">
+                    <span class="input-icon">🔒</span>
+                    <InputText class="auth-input" type="password" @bind-Value="_model.Password" placeholder="Минимум 6 символов" />
+                </div>
+            </div>
+
+            <button class="auth-btn" type="submit">
+                Создать аккаунт →
+            </button>
+        </EditForm>
+
+        <div class="auth-footer">
+            Уже есть аккаунт?
+            <a class="auth-link" href="/login">Войти</a>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(_message))
+        {
+            <div class="auth-message">@_message</div>
+        }
+    </div>
+</div>
+
+@code {
+    private RegisterDto _model = new();
+    private string? _message;
+
+    private async Task RegisterAsync()
+    {
+        _message = null;
+
+        var result = await AuthApiService.RegisterAsync(_model);
+
+        if (result == null || !result.IsSuccess || result.Data == null)
+        {
+            _message = result?.Error ?? result?.Message ?? "Не удалось создать аккаунт";
+            return;
+        }
+
+        await AuthState.SaveAuthAsync(result.Data);
+
+        Navigation.NavigateTo("/student/dashboard");
+    }
+
+    private void GoBack()
+    {
+        Navigation.NavigateTo("/login");
+    }
+}

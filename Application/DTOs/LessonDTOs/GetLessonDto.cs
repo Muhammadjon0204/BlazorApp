@@ -6,6 +6,7 @@ public class GetLessonDto
     public string Title { get; set; } = null!;
     public string? Description { get; set; }
     public string? VideoUrl { get; set; }
+    public string? MaterialUrl { get; set; }
     public int Order { get; set; }
     public DateTime CreatedAt { get; set; }
 }

@@ -9,6 +9,7 @@ public class Student
     public string LastName { get; set; } = null!;
     public string Address { get; set; } = null!;
     public string? AvatarUrl { get; set; }
+    public string? Bio { get; set; }
     
     public int UserId { get; set; }                    
     public ApplicationUser User { get; set; } = null!;

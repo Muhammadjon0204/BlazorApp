@@ -11,6 +11,8 @@ public class GetCourseDto
     public CourseLevel Level { get; set; }
     public bool IsPublished { get; set; }
     public DateTime CreatedAt { get; set; }
+    public int CategoryId { get; set; }
     public string CategoryName { get; set; } = null!;
     public string InstructorName { get; set; } = null!;
+    public int InstructorId { get; set; }
 }

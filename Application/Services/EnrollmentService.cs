@@ -22,18 +22,28 @@ public class EnrollmentService(
             if (course == null)
                 return Result<GetEnrollmentDto>.NotFound("Курс не найден");
 
-            var student = await studentRepository.GetByIdAsync(dto.StudentId);
+            var student = await studentRepository.GetByUserIdAsync(dto.StudentId);
             if (student == null)
                 return Result<GetEnrollmentDto>.NotFound("Студент не найден");
 
-            var existing = await repository.GetByStudentAndCourseAsync(dto.StudentId, dto.CourseId);
+            var studentEnrollments = await repository.GetByStudentIdAsync(student.Id);
+
+            var hasActiveCourse = studentEnrollments.Any(e =>
+                e.Status == EnrollmentStatus.Active);
+
+            if (hasActiveCourse)
+                return Result<GetEnrollmentDto>.Failure(
+                    "У вас уже есть активный курс. Завершите его, чтобы записаться на новый.");
+
+            var existing = await repository.GetByStudentAndCourseAsync(student.Id, dto.CourseId);
             if (existing != null)
+
                 return Result<GetEnrollmentDto>.Failure("Студент уже записан на этот курс");
 
             var entity = new Enrollment
             {
                 CourseId = dto.CourseId,
-                StudentId = dto.StudentId,
+                StudentId = student.Id,
                 Status = EnrollmentStatus.Active,
                 ProgressPercent = 0,
                 EnrolledAt = DateTime.UtcNow
@@ -125,14 +135,19 @@ public class EnrollmentService(
             var result = list.Select(e => new GetEnrollmentDto
             {
                 Id = e.Id,
+                CourseId = e.CourseId,
                 CourseTitle = e.Course.Title,
+                CourseImageUrl = e.Course.ImageUrl,
+                InstructorName = e.Course.Instructor.FullName,
+                CategoryName = e.Course.Category.Name,
+                LessonsCount = e.Course.Lessons.Count,
                 StudentFullName = $"{e.Student.FirstName} {e.Student.LastName}",
                 Status = e.Status,
                 ProgressPercent = e.ProgressPercent,
                 EnrolledAt = e.EnrolledAt,
                 CompletedAt = e.CompletedAt
             }).ToList();
-
+            
             return Result<List<GetEnrollmentDto>>.Success(result);
         }
         catch (Exception e)
@@ -141,4 +156,15 @@ public class EnrollmentService(
             return Result<List<GetEnrollmentDto>>.Failure("Не удалось получить записи студента");
         }
     }
+    
+    public async Task<Result<List<GetEnrollmentDto>>> GetByUserIdAsync(int userId)
+    {
+        var student = await studentRepository.GetByUserIdAsync(userId);
+
+        if (student == null)
+            return Result<List<GetEnrollmentDto>>.NotFound("Студент не найден");
+
+        return await GetByStudentIdAsync(student.Id);
+    }
+    
 }

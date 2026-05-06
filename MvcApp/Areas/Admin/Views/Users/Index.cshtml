@@ -1,0 +1,351 @@
+﻿@model List<MvcApp.Areas.Admin.Controllers.UserRowViewModel>
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Пользователи";
+}
+
+<div class="admin-page-head">
+    <div>
+        <h2>Пользователи</h2>
+        <p>Управление аккаунтами и ролями системы.</p>
+    </div>
+</div>
+
+<div class="admin-role-filter">
+    <button type="button" class="admin-role-filter-btn active" data-role-filter="all">
+        Все
+    </button>
+
+    <button type="button" class="admin-role-filter-btn" data-role-filter="Admin">
+        Admin
+    </button>
+
+    <button type="button" class="admin-role-filter-btn" data-role-filter="Instructor">
+        Instructor
+    </button>
+
+    <button type="button" class="admin-role-filter-btn" data-role-filter="Student">
+        Student
+    </button>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="admin-alert success">@TempData["Success"]</div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="admin-alert error">@TempData["Error"]</div>
+}
+
+<div class="admin-table-card">
+    <table class="admin-table">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Пользователь</th>
+            <th>Email</th>
+            <th>Текущая роль</th>
+            <th class="text-right">Изменить роль</th>
+            <th class="text-right">Удалить</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        @foreach (var user in Model)
+        {
+            <tr class="js-user-row" data-role="@user.Role">
+                <td><span class="admin-id">#@user.Id</span></td>
+
+                <td>
+                    <div class="admin-main-cell">
+                        <div class="admin-cell-icon">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <div>
+                            <strong>@user.FullName</strong>
+                            <small>Аккаунт системы</small>
+                        </div>
+                    </div>
+                </td>
+
+                <td>
+                    <span class="admin-muted-text">@user.Email</span>
+                </td>
+
+                <td>
+                    <span class="admin-role-badge @user.Role.ToLower()">@user.Role</span>
+                </td>
+
+                <td>
+                    <div class="admin-role-action">
+                        @if (user.Id == 1)
+                        {
+                            <span class="admin-protected-user">
+                                <i class="fa-solid fa-shield-halved"></i>
+                                Protected
+                            </span>
+                        }
+                        else
+                        {
+                            <button type="button"
+                                    class="admin-change-role-btn"
+                                    onclick="openRoleModal(@user.Id, '@user.FullName', '@user.Email', '@user.Role')">
+                                <i class="fa-solid fa-user-gear"></i>
+                                Изменить
+                            </button>
+                        }
+                    </div>
+                </td>
+                
+                <td>
+                    <div class="admin-role-action">
+                        @if (user.Id == 1)
+                        {
+                            <span class="admin-protected-user">
+                                <i class="fa-solid fa-shield-halved"></i>
+                                Protected
+                            </span>
+                        }
+                        else
+                        {
+                            <button type="button"
+                                    class="admin-delete-user-btn"
+                                    onclick="openDeleteUserModal(@user.Id, '@user.FullName')">
+                                <i class="fa-solid fa-trash"></i>
+                                Удалить
+                            </button>
+                        }
+                    </div>
+                </td>
+                
+            </tr>
+        }
+        </tbody>
+    </table>
+    <div class="admin-users-empty" id="usersEmptyState">
+        <div>
+            <i class="fa-solid fa-users-slash"></i>
+            <h3>Пользователи не найдены</h3>
+            <p>В выбранной роли пока нет пользователей.</p>
+        </div>
+    </div>
+</div>
+
+<div class="admin-modal-overlay" id="roleModal">
+    <div class="admin-modal admin-role-modal">
+        <button type="button" class="admin-modal-close" onclick="closeRoleModal()">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="admin-modal-head">
+            <div class="admin-modal-icon">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+
+            <div>
+                <h3>Изменить роль</h3>
+                <p id="roleModalUser">Пользователь</p>
+            </div>
+        </div>
+
+        <form asp-area="Admin"
+              asp-controller="Users"
+              asp-action="ChangeRole"
+              method="post">
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" name="userId" id="roleUserId" />
+
+            <div class="admin-form-group">
+                <label for="roleSelect">Новая роль</label>
+
+                <select name="role" id="roleSelect" class="admin-select">
+                    <option value="Student">Student</option>
+                    <option value="Instructor">Instructor</option>
+                    <option value="Admin">Admin</option>
+                </select>
+            </div>
+
+            <div class="admin-role-warning" id="roleWarningBox">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <span id="roleWarningText">После сохранения права пользователя будут изменены.</span>
+            </div>
+
+            <label class="admin-confirm-box" id="roleConfirmBox">
+                <input type="checkbox" id="roleConfirmCheckbox" />
+                <span>Я понимаю, что курсы инструктора будут переданы главному администратору и сняты с публикации.</span>
+            </label>
+
+            <div class="admin-modal-actions">
+                <button type="button" class="admin-btn admin-btn-secondary" onclick="closeRoleModal()">
+                    Отмена
+                </button>
+
+                <button type="submit" class="admin-btn admin-btn-primary" id="roleSubmitBtn">
+                     <i class="fa-solid fa-floppy-disk"></i>
+                    Сохранить роль
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script>
+        const roleModal = document.getElementById('roleModal');
+        const roleUserId = document.getElementById('roleUserId');
+        const roleSelect = document.getElementById('roleSelect');
+        const roleModalUser = document.getElementById('roleModalUser');
+
+        const roleWarningBox = document.getElementById('roleWarningBox');
+        const roleWarningText = document.getElementById('roleWarningText');
+        const roleConfirmBox = document.getElementById('roleConfirmBox');
+        const roleConfirmCheckbox = document.getElementById('roleConfirmCheckbox');
+        const roleSubmitBtn = document.getElementById('roleSubmitBtn');
+
+        let currentRole = null;
+
+        function updateRoleWarning() {
+            const newRole = roleSelect.value;
+            const isInstructorDowngrade = currentRole === 'Instructor' && newRole !== 'Instructor';
+
+            if (isInstructorDowngrade) {
+                roleWarningBox.classList.add('danger');
+                roleConfirmBox.style.display = 'flex';
+                roleWarningText.textContent =
+                    'Этот пользователь был инструктором. После изменения роли все его курсы перейдут главному администратору и автоматически станут UnActive.';
+
+                roleSubmitBtn.disabled = !roleConfirmCheckbox.checked;
+            } else {
+                roleWarningBox.classList.remove('danger');
+                roleConfirmBox.style.display = 'none';
+                roleConfirmCheckbox.checked = false;
+                roleWarningText.textContent = 'После сохранения права пользователя будут изменены.';
+
+                roleSubmitBtn.disabled = false;
+            }
+        }
+
+        function openRoleModal(userId, fullName, email, role) {
+            currentRole = role;
+
+            roleUserId.value = userId;
+            roleSelect.value = role;
+            roleModalUser.textContent = `${fullName} • ${email}`;
+
+            roleConfirmCheckbox.checked = false;
+            updateRoleWarning();
+
+            roleModal.classList.add('show');
+        }
+
+        function closeRoleModal() {
+            roleModal.classList.remove('show');
+            currentRole = null;
+            roleConfirmCheckbox.checked = false;
+            roleSubmitBtn.disabled = false;
+        }
+
+        roleSelect?.addEventListener('change', updateRoleWarning);
+
+        roleConfirmCheckbox?.addEventListener('change', function () {
+            updateRoleWarning();
+        });
+
+        roleModal?.addEventListener('click', function (e) {
+            if (e.target === roleModal) {
+                closeRoleModal();
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                closeRoleModal();
+                closeDeleteUserModal();
+            }
+        });
+
+        const filterButtons = document.querySelectorAll('.admin-role-filter-btn');
+            const userRows = document.querySelectorAll('.js-user-row');
+            const emptyState = document.getElementById('usersEmptyState');
+
+            filterButtons.forEach(button => {
+            button.addEventListener('click', function () {
+                const selectedRole = this.dataset.roleFilter;
+
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+
+                let visibleCount = 0;
+
+                userRows.forEach(row => {
+                    const rowRole = row.dataset.role;
+
+                    const shouldShow = selectedRole === 'all' || rowRole === selectedRole;
+
+                    row.style.display = shouldShow ? '' : 'none';
+
+                    if (shouldShow) visibleCount++;
+                });
+
+                emptyState.style.display = visibleCount === 0 ? 'flex' : 'none';
+            });
+        });
+
+        const deleteUserModal = document.getElementById('deleteUserModal');
+
+        function openDeleteUserModal(id, fullName) {
+            document.getElementById('deleteUserId').value = id;
+            document.getElementById('deleteUserName').textContent = fullName;
+            deleteUserModal.classList.add('show');
+        }
+
+        function closeDeleteUserModal() {
+            deleteUserModal.classList.remove('show');
+        }
+            
+    </script>
+}
+
+<div class="admin-modal-overlay" id="deleteUserModal">
+    <div class="admin-modal admin-role-modal">
+        <button type="button" class="admin-modal-close" onclick="closeDeleteUserModal()">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="admin-modal-head">
+            <div class="admin-modal-icon">
+                <i class="fa-solid fa-trash"></i>
+            </div>
+
+            <div>
+                <h3>Удалить пользователя?</h3>
+                <p id="deleteUserName"></p>
+            </div>
+        </div>
+
+        <form asp-area="Admin" asp-controller="Users" asp-action="Delete" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="id" id="deleteUserId" />
+
+            <div class="admin-role-warning">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <span>Это действие нельзя отменить.</span>
+            </div>
+
+            <div class="admin-modal-actions">
+                <button type="button" class="admin-btn admin-btn-secondary" onclick="closeDeleteUserModal()">
+                    Отмена
+                </button>
+
+                <button type="submit" class="admin-btn admin-btn-primary">
+                    Да, удалить
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,128 @@
+﻿@using Application.DTOs.CourseDTOs
+@using Domain.Constants
+@model List<UserCourseCardDto>
+
+@{
+    ViewData["Title"] = "Главная";
+    var currentCourse = Model.Where(c => c.IsEnrolled && c.Status == EnrollmentStatus.Active)
+        .OrderByDescending(c => c.ProgressPercent)
+        .FirstOrDefault();
+}
+
+<div class="welcome-container">
+    <!-- Hero Section -->
+    <div class="hero-card mb-5">
+        <div class="hero-content">
+            <h1>Добро пожаловать, <span class="highlight">Мухаммад!</span> 👋</h1>
+            <p>Твой прогресс за неделю вырос на 15%. Продолжай в том же духе!</p>
+            <a asp-controller="Course" asp-action="Index" class="btn-primary-custom">Смотреть курсы</a>
+        </div>
+        <div class="hero-image">
+            <i class="fa-solid fa-user-graduate"></i>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+        <!-- ЛЕВАЯ ЧАСТЬ: Статистика -->
+        <div class="stats-side">
+            <h3 class="section-title mb-4">Показатели</h3>
+            <div class="stat-card">
+                <div class="stat-icon purple"><i class="fa-solid fa-book"></i></div>
+                <div class="stat-info">
+                    <h4>@Model.Count</h4>
+                    <p>Доступно курсов</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orange"><i class="fa-solid fa-clock"></i></div>
+                <div class="stat-info">
+                    <h4>@Model.Count(c => c.IsEnrolled && c.Status == EnrollmentStatus.Active)</h4>
+                    <p>В работе</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green"><i class="fa-solid fa-award"></i></div>
+                <div class="stat-info">
+                    <h4>@Model.Count(c => c.Status == EnrollmentStatus.Completed)</h4>
+                    <p>Завершено</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ПРАВАЯ ЧАСТЬ: Текущее обучение -->
+        <div class="course-side">
+            <h3 class="section-title mb-4">Текущее обучение</h3>
+            @if (currentCourse != null)
+            {
+                <div class="current-course-full">
+                    <div class="course-header">
+                        <span class="category-tag">@currentCourse.CategoryName</span>
+                        <span class="status-badge">В процессе</span>
+                    </div>
+                    <h2>@currentCourse.Title</h2>
+                    <div class="instructor-box">
+                        <img src="https://ui-avatars.com/api/?name=Instructor&background=5932ea&color=fff"
+                             alt="Instructor">
+                        <div>
+                            <p>Статус</p>
+                            <strong>Активное изучение</strong>
+                        </div>
+                    </div>
+                    <div class="course-footer">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Твой прогресс</span>
+                            <span class="purple-text">@currentCourse.ProgressPercent%</span>
+                        </div>
+                        <div class="custom-progress-container">
+                            <div class="custom-progress-fill" style="width: @currentCourse.ProgressPercent%"></div>
+                        </div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="current-course-full empty-state">
+                    <p>У тебя пока нет активных курсов. Начни обучение прямо сейчас!</p>
+                    <a asp-controller="Course" asp-action="Index" class="btn btn-link purple-text">Выбрать курс →</a>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- СЕКЦИЯ: Доступные направления (Динамическая) -->
+    <div class="available-courses-section mt-5">
+        <h3 class="section-title mb-4">Доступные направления</h3>
+        <div class="courses-grid">
+            @foreach (var course in Model)
+            {
+                <div class="course-mini-item">
+                    <a asp-controller="Course" asp-action="Details" asp-route-id="@course.Id"
+                       class="course-mini-card-link">
+                        <div class="course-mini-card">
+                            <div class="course-icon @course.Level.ToString().ToLower()">
+                                @if (!string.IsNullOrEmpty(course.ImageUrl))
+                                {
+                                    <img src="@course.ImageUrl" alt="icon"
+                                         style="width: 30px; height: 30px; object-fit: contain;">
+                                }
+                                else
+                                {
+                                    <i class="fa-solid fa-code"></i>
+                                }
+                            </div>
+                            <h4>@course.Title</h4>
+                            <p>@course.LessonsCount уроков</p>
+
+                            @if (course.IsEnrolled)
+                            {
+                                <div class="mini-progress">
+                                    <div class="mini-progress-bar" style="width: @course.ProgressPercent%"></div>
+                                </div>
+                            }
+                        </div>
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,122 @@
+﻿@{
+    Layout = null;
+    var controller = ViewContext.RouteData.Values["Controller"]?.ToString();
+}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Admin</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+</head>
+
+<body>
+<button class="admin-menu-toggle" type="button" id="adminSidebarToggle">
+    <i class="fa-solid fa-bars"></i>
+    <span>Admin Menu</span>
+</button>
+
+<div class="admin-sidebar-overlay" id="adminSidebarOverlay"></div>
+
+<div class="admin-shell">
+    <aside class="admin-sidebar" id="adminSidebar">
+
+        <button class="admin-sidebar-close" type="button" id="adminSidebarClose">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="admin-logo">
+            <div class="admin-logo-icon">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+
+            <div class="admin-logo-text">
+                <strong>BloodAdmin</strong>
+                <span>LMS Control Center</span>
+            </div>
+        </a>
+
+        <nav class="admin-nav">
+            <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index"
+               class="admin-link @(controller == "Dashboard" ? "active" : "")">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Дашборд</span>
+            </a>
+
+            <a asp-area="Admin" asp-controller="Courses" asp-action="Index"
+               class="admin-link @(controller == "Courses" ? "active" : "")">
+                <i class="fa-solid fa-book-skull"></i>
+                <span>Курсы</span>
+            </a>
+
+            <a asp-area="Admin" asp-controller="Categories" asp-action="Index"
+               class="admin-link @(controller == "Categories" ? "active" : "")">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Категории</span>
+            </a>
+
+            <a asp-area="Admin" asp-controller="Users" asp-action="Index"
+               class="admin-link @(controller == "Users" ? "active" : "")">
+                <i class="fa-solid fa-users-gear"></i>
+                <span>Пользователи</span>
+            </a>
+
+            <a asp-area="Admin" asp-controller="Instructors" asp-action="Index"
+               class="admin-link @(controller == "Instructors" ? "active" : "")">
+                <i class="fa-solid fa-chalkboard-user"></i>
+                <span>Инструкторы</span>
+            </a>
+        </nav>
+
+        <div class="admin-sidebar-bottom">
+            <div class="admin-user-box">
+                <strong>Администратор</strong>
+                <span>Полный доступ к системе</span>
+            </div>
+            
+            <form asp-area=""
+                  asp-controller="Account"
+                  asp-action="Logout"
+                  method="post">
+                @Html.AntiForgeryToken()
+
+                <button type="submit" class="admin-logout-btn">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    <span>Выйти</span>
+                </button>
+            </form>
+            
+        </div>
+    </aside>
+
+    <main class="admin-main">
+        <header class="admin-topbar">
+            <div>
+                <h1>@ViewData["Title"]</h1>
+                <p>Управление курсами, категориями, ролями и пользователями</p>
+            </div>
+
+            <div class="admin-badge">
+                <i class="fa-solid fa-lock"></i>
+                Admin Mode
+            </div>
+        </header>
+
+        <section class="admin-content">
+            @RenderBody()
+        </section>
+    </main>
+</div>
+
+<script src="~/js/admin.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

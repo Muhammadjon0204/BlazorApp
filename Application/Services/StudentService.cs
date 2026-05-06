@@ -7,7 +7,10 @@ using Microsoft.Extensions.Logging;
 
 namespace Application.Services;
 
-public class StudentService(IStudentRepository repository, ILogger<StudentService> logger) : IStudentService
+public class StudentService(
+    IStudentRepository repository,
+    ILogger<StudentService> logger,
+    IFileService fileService) : IStudentService
 {
     public async Task<Result<List<GetStudentDto>>> GetAllAsync()
     {
@@ -66,16 +69,24 @@ public class StudentService(IStudentRepository repository, ILogger<StudentServic
     {
         try
         {
+            string? avatarPath = null;
+            if (dto.AvatarUrl != null)
+            {
+                avatarPath = await fileService.SaveFileAsync(dto.AvatarUrl, "avatars");
+            }
+
             var entity = new Student
             {
                 FirstName = dto.FirstName,
                 LastName = dto.LastName,
                 Address = dto.Address,
-                UserId = dto.UserId
+                UserId = dto.UserId,
+                AvatarUrl = avatarPath
             };
 
             var created = await repository.AddAsync(entity);
-            logger.LogInformation("Студент успешно добавлен: {FirstName} {LastName}", created.FirstName, created.LastName);
+            logger.LogInformation("Студент успешно добавлен: {FirstName} {LastName}", created.FirstName,
+                created.LastName);
 
             return Result<GetStudentDto>.Success(new GetStudentDto
             {
@@ -102,6 +113,12 @@ public class StudentService(IStudentRepository repository, ILogger<StudentServic
             {
                 logger.LogWarning("Студент с Id {Id} не найден при обновлении", id);
                 return Result<GetStudentDto>.NotFound($"Студент с Id {id} не найден");
+            }
+            
+            if (dto.AvatarUrl != null)
+            {
+                fileService.DeleteFile(exist.AvatarUrl);
+                exist.AvatarUrl = await fileService.SaveFileAsync(dto.AvatarUrl, "avatars");
             }
 
             exist.FirstName = dto.FirstName;
@@ -136,6 +153,11 @@ public class StudentService(IStudentRepository repository, ILogger<StudentServic
                 return Result<bool>.NotFound($"Студент с Id {id} не найден");
             }
 
+            if (exist.AvatarUrl != null)
+            { 
+                fileService.DeleteFile(exist.AvatarUrl);
+            }
+
             await repository.DeleteAsync(exist);
             return Result<bool>.Success(true);
         }
@@ -143,6 +165,74 @@ public class StudentService(IStudentRepository repository, ILogger<StudentServic
         {
             logger.LogError(e, "Ошибка при удалении студента Id: {Id}", id);
             return Result<bool>.Failure("Не удалось удалить студента");
+        }
+    }
+    
+    public async Task<Result<GetStudentDto>> GetByUserIdAsync(int userId)
+{
+    try
+    {
+        var student = await repository.GetByUserIdAsync(userId);
+
+        if (student == null)
+            return Result<GetStudentDto>.NotFound("Профиль студента не найден");
+
+        return Result<GetStudentDto>.Success(new GetStudentDto
+        {
+            Id = student.Id,
+            FirstName = student.FirstName,
+            LastName = student.LastName,
+            Address = student.Address,
+            Bio = student.Bio,
+            AvatarUrl = student.AvatarUrl,
+            Email = student.User.Email ?? ""
+        });
+    }
+    catch (Exception e)
+    {
+        logger.LogError(e, "Ошибка при получении профиля студента по UserId: {UserId}", userId);
+        return Result<GetStudentDto>.Failure("Не удалось получить профиль студента");
+    }
+}
+
+    public async Task<Result<GetStudentDto>> UpdateByUserIdAsync(int userId, UpdateStudentDto dto)
+    {
+        try
+        {
+            var student = await repository.GetByUserIdAsync(userId);
+
+            if (student == null)
+                return Result<GetStudentDto>.NotFound("Профиль студента не найден");
+
+            if (dto.AvatarUrl != null)
+            {
+                fileService.DeleteFile(student.AvatarUrl);
+                student.AvatarUrl = await fileService.SaveFileAsync(dto.AvatarUrl, "avatars");
+            }
+
+            student.Address = string.IsNullOrWhiteSpace(dto.Address)
+                ? student.Address
+                : dto.Address;
+
+            student.Bio = dto.Bio;
+
+            var updated = await repository.UpdateAsync(student);
+
+            return Result<GetStudentDto>.Success(new GetStudentDto
+            {
+                Id = updated.Id,
+                FirstName = updated.FirstName,
+                LastName = updated.LastName,
+                Address = updated.Address,
+                Bio = updated.Bio,
+                AvatarUrl = updated.AvatarUrl,
+                Email = student.User?.Email ?? ""
+            }, "Профиль успешно обновлён");
+        }
+        catch (Exception e)
+        {
+            logger.LogError(e, "Ошибка при обновлении профиля студента по UserId: {UserId}", userId);
+            return Result<GetStudentDto>.Failure("Не удалось обновить профиль студента");
         }
     }
 }

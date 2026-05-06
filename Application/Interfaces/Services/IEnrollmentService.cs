@@ -9,4 +9,5 @@ public interface IEnrollmentService
     Task<Result<bool>> CancelAsync(int id);
     Task<Result<GetEnrollmentDto>> UpdateProgressAsync(int id, UpdateProgressDto dto);
     Task<Result<List<GetEnrollmentDto>>> GetByStudentIdAsync(int studentId);
+    Task<Result<List<GetEnrollmentDto>>> GetByUserIdAsync(int userId);
 }

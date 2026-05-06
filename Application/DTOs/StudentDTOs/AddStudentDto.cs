@@ -1,4 +1,6 @@
-﻿namespace Application.DTOs.StudentDTOs;
+﻿using Microsoft.AspNetCore.Http;
+
+namespace Application.DTOs.StudentDTOs;
 
 public class AddStudentDto
 {
@@ -6,4 +8,5 @@ public class AddStudentDto
     public string LastName { get; set; } = null!;
     public string Address { get; set; } = null!;
     public int UserId { get; set; }
+    public IFormFile? AvatarUrl { get; set; }
 }

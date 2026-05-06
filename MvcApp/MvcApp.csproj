@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Infrastructure\Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="9.0.12" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="wwwroot\css\admin.css" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <_ContentIncludedByDefault Remove="wwwroot\uploads\avatars\5c97561e-ee5e-4d2f-8951-9595749b7240.jpg" />
+    <_ContentIncludedByDefault Remove="wwwroot\uploads\avatars\cac7cb4a-5f12-4249-b39e-63ce6cd1bd6f.jpg" />
+    <_ContentIncludedByDefault Remove="wwwroot\uploads\avatars\fd8c4ea5-c3d0-42c4-9050-fa0d730bb6e8.jpg" />
+    <_ContentIncludedByDefault Remove="wwwroot\uploads\avatars\ff6732dd-434c-4654-9f90-42296c8e3ed4.png" />
+    <_ContentIncludedByDefault Remove="wwwroot\uploads\courses\1e818688-2e5e-4255-a1c6-8320777c7174.jpg" />
+    <_ContentIncludedByDefault Remove="wwwroot\uploads\courses\930a2258-4562-42c3-be79-c154f17d59cb.png" />
+    <_ContentIncludedByDefault Remove="wwwroot\uploads\courses\cd5cffad-dbc5-4c0b-bf78-fcc98bb284f3.jpg" />
+  </ItemGroup>
+
+</Project>

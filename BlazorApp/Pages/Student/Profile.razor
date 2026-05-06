@@ -1,0 +1,144 @@
+﻿@page "/student/profile"
+@layout StudentLayout
+
+@inject BlazorApp.ApiServices.Auth.AuthStateService AuthState
+@inject NavigationManager Navigation
+@inject BlazorApp.ApiServices.Students.StudentProfileApiService StudentProfileApi
+@inject BlazorApp.ApiServices.Students.ProfileStateService ProfileState
+
+
+
+<PageTitle>Профиль - LMS Academy</PageTitle>
+
+<section class="student-profile-page">
+    <div class="profile-hero pro">
+        <div>
+            <span>Личный кабинет</span>
+            <h1>Профиль студента</h1>
+            <p>Управляйте своим аккаунтом, прогрессом и настройками обучения.</p>
+        </div>
+
+        <button @onclick="GoToSettings">Настройки</button>
+    </div>
+
+    <div class="profile-pro-grid">
+        <div class="profile-main-card">
+            <div class="profile-cover"></div>
+
+            <div class="profile-main-content">
+                <div class="profile-big-avatar profile-big-avatar-img">
+                    @if (!string.IsNullOrWhiteSpace(_avatarUrl))
+                    {
+                        <img src="@BlazorApp.ApiServices.Students.StudentProfileApiService.BuildFileUrl(_avatarUrl)" alt="Avatar" />
+                    }
+                    else
+                    {
+                        <span>@_initial</span>
+                    }
+                </div>
+                <div class="profile-main-info">
+                    <h2>@_fullName</h2>
+                    <p>@_email</p>
+
+                    <div class="profile-badges">
+                        <span>@_role</span>
+                        <span>Active account</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-actions-row">
+                <button @onclick="GoToMyCourses">Мои курсы</button>
+                <button @onclick="GoToLessons">Мои уроки</button>
+                <button class="soft" @onclick="GoToSettings">Редактировать</button>
+            </div>
+        </div>
+
+        <div class="profile-side-card">
+            <span class="side-label">Статус обучения</span>
+            <h3>Активный студент</h3>
+            <p>Ваш аккаунт готов для прохождения курсов и просмотра уроков.</p>
+
+            <div class="profile-mini-progress">
+                <div>
+                    <span>Профиль заполнен</span>
+                    <b>70%</b>
+                </div>
+                <div class="mini-progress-line">
+                    <span style="width:70%"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="profile-stat-grid">
+        <div class="profile-stat-card">
+            <span>Роль</span>
+            <strong>@_role</strong>
+            <small>Тип аккаунта</small>
+        </div>
+
+        <div class="profile-stat-card">
+            <span>Email</span>
+            <strong>@_email</strong>
+            <small>Основной контакт</small>
+        </div>
+
+        <div class="profile-stat-card">
+            <span>Статус</span>
+            <strong>Активный</strong>
+            <small>Доступ разрешён</small>
+        </div>
+    </div>
+
+    <div class="profile-security-card">
+        <div>
+            <span>Безопасность</span>
+            <h3>Защитите свой аккаунт</h3>
+            <p>В настройках можно будет изменить пароль, фото профиля и личную информацию.</p>
+        </div>
+
+        <button @onclick="GoToSettings">Открыть настройки</button>
+    </div>
+</section>
+
+@code {
+    private string _fullName = "Студент";
+    private string _email = "Не указан";
+    private string _role = "Student";
+    private string _initial = "S";
+    private string? _avatarUrl;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (ProfileState.CurrentProfile != null)
+        {
+            ApplyProfile(ProfileState.CurrentProfile);
+            return;
+        }
+
+        var result = await StudentProfileApi.GetMeAsync();
+
+        if (result?.IsSuccess == true && result.Data != null)
+        {
+            ProfileState.SetProfile(result.Data);
+            ApplyProfile(result.Data);
+        }
+    }
+    
+    private void ApplyProfile(BlazorApp.Models.Students.GetStudentDto profile)
+    {
+        _fullName = profile.FullName;
+        _email = profile.Email;
+        _role = "Student";
+        _avatarUrl = profile.AvatarUrl;
+
+        _initial = string.IsNullOrWhiteSpace(_fullName)
+            ? "S"
+            : _fullName.Trim()[0].ToString().ToUpper();
+    }
+
+    private void GoToSettings() => Navigation.NavigateTo("/student/settings");
+    private void GoToMyCourses() => Navigation.NavigateTo("/student/my-courses");
+    private void GoToLessons() => Navigation.NavigateTo("/student/my-lessons");
+}

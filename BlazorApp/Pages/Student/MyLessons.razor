@@ -1,0 +1,178 @@
+﻿@page "/student/my-lessons"
+@page "/student/my-lessons/{CourseId:int}"
+@layout StudentLayout
+
+@using BlazorApp.Models.Lessons
+@using BlazorApp.ApiServices.Lessons
+@inject LessonApiService LessonApi
+@inject NavigationManager Navigation
+
+<PageTitle>Мои уроки - LMS Academy</PageTitle>
+
+<section class="lessons-page">
+    <div class="lessons-hero">
+        <div>
+            <span>Обучение</span>
+            <h1>Мои уроки</h1>
+            <p>Смотрите видеоуроки, открывайте материалы и двигайтесь по курсу.</p>
+        </div>
+
+        <button @onclick="GoBackToCourses">
+            ← Мои курсы
+        </button>
+    </div>
+
+    @if (CourseId == null)
+    {
+        <div class="empty-learning">
+            <div class="empty-icon">▶</div>
+            <h2>Выберите курс</h2>
+            <p>Откройте один из ваших курсов, чтобы увидеть уроки.</p>
+            <button @onclick="GoBackToCourses">Перейти к моим курсам</button>
+        </div>
+    }
+    else if (_isLoading)
+    {
+        <div class="course-state">Загрузка уроков...</div>
+    }
+    else if (!string.IsNullOrWhiteSpace(_message))
+    {
+        <div class="course-alert">@_message</div>
+    }
+    else if (_lessons.Count == 0)
+    {
+        <div class="empty-learning">
+            <div class="empty-icon">🎬</div>
+            <h2>Уроков пока нет</h2>
+            <p>Инструктор ещё не добавил уроки для этого курса.</p>
+            <button @onclick="GoBackToCourses">Назад к курсам</button>
+        </div>
+    }
+    else
+    {
+        <div class="lessons-layout">
+            <div class="lesson-player-card">
+                @if (_selectedLesson != null)
+                {
+                    <div class="lesson-player-header">
+                        <span>Урок @_selectedLesson.Order</span>
+                        <h2>@_selectedLesson.Title</h2>
+                        <p>@(_selectedLesson.Description ?? "Описание урока пока не добавлено.")</p>
+                    </div>
+
+                    @if (!string.IsNullOrWhiteSpace(_selectedLesson.VideoUrl))
+                    {
+                        <video class="lesson-video" controls>
+                            <source src="@BuildFileUrl(_selectedLesson.VideoUrl)" />
+                            Ваш браузер не поддерживает видео.
+                        </video>
+                    }
+                    else
+                    {
+                        <div class="lesson-video-placeholder">
+                            <div>▶</div>
+                            <h3>Видео пока не добавлено</h3>
+                            <p>Когда инструктор загрузит видео, оно появится здесь.</p>
+                        </div>
+                    }
+
+                    <div class="lesson-actions">
+                        @if (!string.IsNullOrWhiteSpace(_selectedLesson.MaterialUrl))
+                        {
+                            <a href="@BuildFileUrl(_selectedLesson.MaterialUrl)" target="_blank">
+                                Скачать материал
+                            </a>
+                        }
+
+                        <button @onclick="MarkAsWatched">
+                            Отметить как просмотрено
+                        </button>
+                    </div>
+                }
+            </div>
+
+            <aside class="lessons-list-card">
+                <div class="lessons-list-header">
+                    <h3>Список уроков</h3>
+                    <span>@_lessons.Count уроков</span>
+                </div>
+
+                <div class="lessons-list">
+                    @foreach (var lesson in _lessons.OrderBy(x => x.Order))
+                    {
+                        <button class="lesson-item @(lesson.Id == _selectedLesson?.Id ? "active" : "")"
+                                @onclick="() => SelectLesson(lesson)">
+                            <div class="lesson-number">@lesson.Order</div>
+
+                            <div class="lesson-info">
+                                <strong>@lesson.Title</strong>
+                                <small>
+                                    @(string.IsNullOrWhiteSpace(lesson.VideoUrl) ? "Без видео" : "Видео доступно")
+                                </small>
+                            </div>
+                        </button>
+                    }
+                </div>
+            </aside>
+        </div>
+    }
+</section>
+
+@code {
+    [Parameter] public int? CourseId { get; set; }
+
+    private List<GetLessonDto> _lessons = new();
+    private GetLessonDto? _selectedLesson;
+    private bool _isLoading;
+    private string? _message;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (CourseId != null)
+            await LoadLessonsAsync(CourseId.Value);
+    }
+
+    private async Task LoadLessonsAsync(int courseId)
+    {
+        _isLoading = true;
+        _message = null;
+
+        var result = await LessonApi.GetByCourseIdAsync(courseId);
+
+        if (result == null || !result.IsSuccess || result.Data == null)
+        {
+            _message = result?.Message ?? result?.Error ?? "Не удалось загрузить уроки.";
+            _lessons = new();
+        }
+        else
+        {
+            _lessons = result.Data.OrderBy(x => x.Order).ToList();
+            _selectedLesson = _lessons.FirstOrDefault();
+        }
+
+        _isLoading = false;
+    }
+
+    private void SelectLesson(GetLessonDto lesson)
+    {
+        _selectedLesson = lesson;
+    }
+
+    private void GoBackToCourses()
+    {
+        Navigation.NavigateTo("/student/my-courses");
+    }
+
+    private void MarkAsWatched()
+    {
+        // Потом подключим progress update через api/enrollments/{id}/progress
+    }
+
+    private static string BuildFileUrl(string url)
+    {
+        if (url.StartsWith("http", StringComparison.OrdinalIgnoreCase))
+            return url;
+
+        return $"http://localhost:5260/{url.TrimStart('/')}";
+    }
+}

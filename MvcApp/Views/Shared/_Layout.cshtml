@@ -1,0 +1,114 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+    <title>@ViewData["Title"] - LMS Academy</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/css/layout.css" asp-append-version="true"/>
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+
+<body>
+<div class="sidebar-hover-zone" id="sidebarHoverZone"></div>
+
+<button class="menu-toggle" type="button" id="sidebarToggle">
+    <i class="fa-solid fa-bars"></i>
+    <span>Меню</span>
+</button>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<aside class="sidebar" id="mainSidebar">
+    <div class="sidebar-header">
+        <a asp-controller="Home" asp-action="Index" class="logo">
+            <span class="logo-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </span>
+
+            <span class="logo-text">
+                OnlineCourse
+                <small>tm</small>
+            </span>
+        </a>
+
+        <button class="sidebar-close" type="button" id="sidebarClose">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <nav class="sidebar-nav">
+        <a asp-controller="Home" asp-action="Index"
+           class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Home" ? "active" : "")">
+            <i class="fa-solid fa-house"></i>
+            <span class="nav-text">Дашборд</span>
+        </a>
+
+        <a asp-controller="Course" asp-action="Index"
+           class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Course" ? "active" : "")">
+            <i class="fa-solid fa-book-open"></i>
+            <span class="nav-text">Все курсы</span>
+        </a>
+
+        <a asp-controller="Lesson" asp-action="MyLessons"
+           class="nav-link @(ViewContext.RouteData.Values["Action"]?.ToString() == "MyLessons" ? "active" : "")">
+            <i class="fa-solid fa-circle-play"></i>
+            <span class="nav-text">Мои уроки</span>
+        </a>
+
+        <a asp-controller="Support" asp-action="Contact"
+           class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Support" ? "active" : "")">
+            <i class="fa-solid fa-circle-question"></i>
+            <span class="nav-text">Помощь</span>
+        </a>
+    </nav>
+
+    @await Component.InvokeAsync("SidebarProfile")
+</aside>
+
+<main class="main-content">
+    @RenderBody()
+</main>
+
+<form id="logoutForm" asp-controller="Account" asp-action="Logout" method="post" style="display:none;">
+    @Html.AntiForgeryToken()
+</form>
+
+<div id="logoutModal" class="confirm-modal-overlay">
+    <div class="confirm-modal">
+        <div class="modal-icon">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+        </div>
+
+        <h3>Выход из системы</h3>
+        <p>Вы уверены, что хотите выйти из своего аккаунта?</p>
+
+        <div class="modal-buttons">
+            <button type="button" class="btn-cancel" id="logoutCancelBtn">
+                Отмена
+            </button>
+
+            <button type="button" class="btn-confirm" id="logoutConfirmBtn">
+                Да, выйти
+            </button>
+        </div>
+    </div>
+</div>
+
+<script src="~/js/layout.js" asp-append-version="true"></script>
+
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

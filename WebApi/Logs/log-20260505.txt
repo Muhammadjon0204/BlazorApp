@@ -1,0 +1,557 @@
+2026-05-05 16:57:03.067 +03:00 [INF] User profile is available. Using 'C:\Users\user\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-05-05 16:57:04.682 +03:00 [INF] Executed DbCommand (56ms) [Parameters=[@__normalizedName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."ConcurrencyStamp", a."Name", a."NormalizedName"
+FROM "AspNetRoles" AS a
+WHERE a."NormalizedName" = @__normalizedName_0
+LIMIT 1
+2026-05-05 16:57:04.758 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[@__normalizedName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."ConcurrencyStamp", a."Name", a."NormalizedName"
+FROM "AspNetRoles" AS a
+WHERE a."NormalizedName" = @__normalizedName_0
+LIMIT 1
+2026-05-05 16:57:04.761 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."ConcurrencyStamp", a."Name", a."NormalizedName"
+FROM "AspNetRoles" AS a
+WHERE a."NormalizedName" = @__normalizedName_0
+LIMIT 1
+2026-05-05 16:57:04.777 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[@__normalizedEmail_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AccessFailedCount", a."AvatarUrl", a."Bio", a."ConcurrencyStamp", a."CreatedAt", a."Email", a."EmailConfirmed", a."FirstName", a."FullName", a."LastName", a."LockoutEnabled", a."LockoutEnd", a."NormalizedEmail", a."NormalizedUserName", a."PasswordHash", a."PhoneNumber", a."PhoneNumberConfirmed", a."SecurityStamp", a."TwoFactorEnabled", a."UserName"
+FROM "AspNetUsers" AS a
+WHERE a."NormalizedEmail" = @__normalizedEmail_0
+LIMIT 2
+2026-05-05 16:57:04.925 +03:00 [INF] Now listening on: http://localhost:5260
+2026-05-05 16:57:04.927 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-05 16:57:04.927 +03:00 [INF] Hosting environment: Development
+2026-05-05 16:57:04.927 +03:00 [INF] Content root path: C:\Users\user\Desktop\C_SHARP\exam11\WebApi
+2026-05-05 16:58:28.300 +03:00 [INF] Application is shutting down...
+2026-05-05 17:00:29.284 +03:00 [INF] User profile is available. Using 'C:\Users\user\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-05-05 17:00:31.218 +03:00 [INF] Executed DbCommand (60ms) [Parameters=[@__normalizedName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."ConcurrencyStamp", a."Name", a."NormalizedName"
+FROM "AspNetRoles" AS a
+WHERE a."NormalizedName" = @__normalizedName_0
+LIMIT 1
+2026-05-05 17:00:31.326 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[@__normalizedName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."ConcurrencyStamp", a."Name", a."NormalizedName"
+FROM "AspNetRoles" AS a
+WHERE a."NormalizedName" = @__normalizedName_0
+LIMIT 1
+2026-05-05 17:00:31.327 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."ConcurrencyStamp", a."Name", a."NormalizedName"
+FROM "AspNetRoles" AS a
+WHERE a."NormalizedName" = @__normalizedName_0
+LIMIT 1
+2026-05-05 17:00:31.345 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[@__normalizedEmail_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AccessFailedCount", a."AvatarUrl", a."Bio", a."ConcurrencyStamp", a."CreatedAt", a."Email", a."EmailConfirmed", a."FirstName", a."FullName", a."LastName", a."LockoutEnabled", a."LockoutEnd", a."NormalizedEmail", a."NormalizedUserName", a."PasswordHash", a."PhoneNumber", a."PhoneNumberConfirmed", a."SecurityStamp", a."TwoFactorEnabled", a."UserName"
+FROM "AspNetUsers" AS a
+WHERE a."NormalizedEmail" = @__normalizedEmail_0
+LIMIT 2
+2026-05-05 17:00:31.512 +03:00 [INF] Now listening on: http://localhost:5260
+2026-05-05 17:00:31.515 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-05 17:00:31.515 +03:00 [INF] Hosting environment: Development
+2026-05-05 17:00:31.515 +03:00 [INF] Content root path: C:\Users\user\Desktop\C_SHARP\exam11\WebApi
+2026-05-05 17:05:27.118 +03:00 [INF] Application is shutting down...
+2026-05-05 17:05:35.396 +03:00 [INF] User profile is available. Using 'C:\Users\user\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-05-05 17:05:37.116 +03:00 [INF] Executed DbCommand (45ms) [Parameters=[@__normalizedName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."ConcurrencyStamp", a."Name", a."NormalizedName"
+FROM "AspNetRoles" AS a
+WHERE a."NormalizedName" = @__normalizedName_0
+LIMIT 1
+2026-05-05 17:05:37.186 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[@__normalizedName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."ConcurrencyStamp", a."Name", a."NormalizedName"
+FROM "AspNetRoles" AS a
+WHERE a."NormalizedName" = @__normalizedName_0
+LIMIT 1
+2026-05-05 17:05:37.188 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."ConcurrencyStamp", a."Name", a."NormalizedName"
+FROM "AspNetRoles" AS a
+WHERE a."NormalizedName" = @__normalizedName_0
+LIMIT 1
+2026-05-05 17:05:37.203 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[@__normalizedEmail_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AccessFailedCount", a."AvatarUrl", a."Bio", a."ConcurrencyStamp", a."CreatedAt", a."Email", a."EmailConfirmed", a."FirstName", a."FullName", a."LastName", a."LockoutEnabled", a."LockoutEnd", a."NormalizedEmail", a."NormalizedUserName", a."PasswordHash", a."PhoneNumber", a."PhoneNumberConfirmed", a."SecurityStamp", a."TwoFactorEnabled", a."UserName"
+FROM "AspNetUsers" AS a
+WHERE a."NormalizedEmail" = @__normalizedEmail_0
+LIMIT 2
+2026-05-05 17:05:37.319 +03:00 [INF] Now listening on: http://localhost:5260
+2026-05-05 17:05:37.321 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-05 17:05:37.321 +03:00 [INF] Hosting environment: Development
+2026-05-05 17:05:37.321 +03:00 [INF] Content root path: C:\Users\user\Desktop\C_SHARP\exam11\WebApi
+2026-05-05 17:06:07.377 +03:00 [INF] Application is shutting down...
+2026-05-05 17:06:14.547 +03:00 [INF] User profile is available. Using 'C:\Users\user\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-05-05 17:06:16.008 +03:00 [INF] Executed DbCommand (68ms) [Parameters=[@__normalizedName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."ConcurrencyStamp", a."Name", a."NormalizedName"
+FROM "AspNetRoles" AS a
+WHERE a."NormalizedName" = @__normalizedName_0
+LIMIT 1
+2026-05-05 17:06:16.120 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[@__normalizedName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."ConcurrencyStamp", a."Name", a."NormalizedName"
+FROM "AspNetRoles" AS a
+WHERE a."NormalizedName" = @__normalizedName_0
+LIMIT 1
+2026-05-05 17:06:16.123 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."ConcurrencyStamp", a."Name", a."NormalizedName"
+FROM "AspNetRoles" AS a
+WHERE a."NormalizedName" = @__normalizedName_0
+LIMIT 1
+2026-05-05 17:06:16.145 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[@__normalizedEmail_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AccessFailedCount", a."AvatarUrl", a."Bio", a."ConcurrencyStamp", a."CreatedAt", a."Email", a."EmailConfirmed", a."FirstName", a."FullName", a."LastName", a."LockoutEnabled", a."LockoutEnd", a."NormalizedEmail", a."NormalizedUserName", a."PasswordHash", a."PhoneNumber", a."PhoneNumberConfirmed", a."SecurityStamp", a."TwoFactorEnabled", a."UserName"
+FROM "AspNetUsers" AS a
+WHERE a."NormalizedEmail" = @__normalizedEmail_0
+LIMIT 2
+2026-05-05 17:06:16.295 +03:00 [INF] Now listening on: http://localhost:5260
+2026-05-05 17:06:16.297 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-05 17:06:16.297 +03:00 [INF] Hosting environment: Development
+2026-05-05 17:06:16.297 +03:00 [INF] Content root path: C:\Users\user\Desktop\C_SHARP\exam11\WebApi
+2026-05-05 17:06:43.445 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5260/swagger - null null
+2026-05-05 17:06:43.530 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5260/swagger - 301 0 null 90.3587ms
+2026-05-05 17:06:43.536 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5260/swagger/index.html - null null
+2026-05-05 17:06:43.620 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5260/swagger/index.html - 200 null text/html;charset=utf-8 83.3544ms
+2026-05-05 17:06:43.650 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5260/swagger/swagger-ui.css - null null
+2026-05-05 17:06:43.654 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5260/swagger/index.css - null null
+2026-05-05 17:06:43.658 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5260/swagger/swagger-ui-bundle.js - null null
+2026-05-05 17:06:43.658 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5260/swagger/swagger-ui-standalone-preset.js - null null
+2026-05-05 17:06:43.659 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5260/swagger/index.js - null null
+2026-05-05 17:06:43.676 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5260/swagger/index.js - 200 null application/javascript;charset=utf-8 16.8974ms
+2026-05-05 17:06:43.680 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5260/swagger/index.css - 200 152 text/css 26.3747ms
+2026-05-05 17:06:43.680 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5260/swagger/swagger-ui.css - 200 23647 text/css 30.9283ms
+2026-05-05 17:06:43.700 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5260/swagger/swagger-ui-bundle.js - 200 424767 text/javascript 41.7253ms
+2026-05-05 17:06:43.700 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5260/swagger/swagger-ui-standalone-preset.js - 200 77352 text/javascript 41.7219ms
+2026-05-05 17:06:43.935 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5260/swagger/v1/swagger.json - null null
+2026-05-05 17:06:43.969 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5260/swagger/favicon-32x32.png - null null
+2026-05-05 17:06:43.971 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5260/swagger/favicon-32x32.png - 200 628 image/png 1.6374ms
+2026-05-05 17:06:44.075 +03:00 [ERR] Необработанное исключение: Failed to generate Operation for action - WebApi.Controllers.CourseController.UploadThumbnail (WebApi). See inner exception
+Swashbuckle.AspNetCore.SwaggerGen.SwaggerGeneratorException: Failed to generate Operation for action - WebApi.Controllers.CourseController.UploadThumbnail (WebApi). See inner exception
+ ---> Swashbuckle.AspNetCore.SwaggerGen.SwaggerGeneratorException: Error reading parameter(s) for action WebApi.Controllers.CourseController.UploadThumbnail (WebApi) as [FromForm] attribute used with IFormFile. Please refer to https://github.com/domaindrivendev/Swashbuckle.AspNetCore/tree/master/docs/configure-and-customize-swaggergen.md#handle-forms-and-file-uploads for more information
+   at Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenerator.GenerateParametersAsync(ApiDescription apiDescription, SchemaRepository schemaRepository, Func`3 parameterGenerator)
+   at Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenerator.GenerateParametersAsync(ApiDescription apiDescription, SchemaRepository schemaRepository)
+   at Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenerator.GenerateOperationAsync(OpenApiDocument document, ApiDescription apiDescription, SchemaRepository schemaRepository, Func`3 parametersGenerator, Func`3 bodyGenerator, Func`3 applyFilters)
+   --- End of inner exception stack trace ---
+   at Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenerator.GenerateOperationAsync(OpenApiDocument document, ApiDescription apiDescription, SchemaRepository schemaRepository, Func`3 parametersGenerator, Func`3 bodyGenerator, Func`3 applyFilters)
+   at Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenerator.GenerateOperationAsync(OpenApiDocument document, ApiDescription apiDescription, SchemaRepository schemaRepository)
+   at Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenerator.GenerateOperationsAsync(OpenApiDocument document, IEnumerable`1 apiDescriptions, SchemaRepository schemaRepository)
+   at Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenerator.GeneratePathsAsync(OpenApiDocument document, IEnumerable`1 apiDescriptions, SchemaRepository schemaRepository, Func`4 operationsGenerator)
+   at Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenerator.GeneratePathsAsync(OpenApiDocument document, IEnumerable`1 apiDescriptions, SchemaRepository schemaRepository)
+   at Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenerator.GetSwaggerAsync(String documentName, String host, String basePath)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at WebApi.Middleware.ExceptionHandlingMiddleware.InvokeAsync(HttpContext context) in C:\Users\user\Desktop\C_SHARP\exam11\WebApi\Middleware\ExceptionHandlingMiddleware.cs:line 12
+2026-05-05 17:06:44.096 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5260/swagger/v1/swagger.json - 500 null application/json 160.2109ms
+2026-05-05 17:08:35.131 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5260/swagger/v1/swagger.json - null null
+2026-05-05 17:08:35.146 +03:00 [ERR] Необработанное исключение: Failed to generate Operation for action - WebApi.Controllers.CourseController.UploadThumbnail (WebApi). See inner exception
+Swashbuckle.AspNetCore.SwaggerGen.SwaggerGeneratorException: Failed to generate Operation for action - WebApi.Controllers.CourseController.UploadThumbnail (WebApi). See inner exception
+ ---> Swashbuckle.AspNetCore.SwaggerGen.SwaggerGeneratorException: Error reading parameter(s) for action WebApi.Controllers.CourseController.UploadThumbnail (WebApi) as [FromForm] attribute used with IFormFile. Please refer to https://github.com/domaindrivendev/Swashbuckle.AspNetCore/tree/master/docs/configure-and-customize-swaggergen.md#handle-forms-and-file-uploads for more information
+   at Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenerator.GenerateParametersAsync(ApiDescription apiDescription, SchemaRepository schemaRepository, Func`3 parameterGenerator)
+   at Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenerator.GenerateParametersAsync(ApiDescription apiDescription, SchemaRepository schemaRepository)
+   at Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenerator.GenerateOperationAsync(OpenApiDocument document, ApiDescription apiDescription, SchemaRepository schemaRepository, Func`3 parametersGenerator, Func`3 bodyGenerator, Func`3 applyFilters)
+   --- End of inner exception stack trace ---
+   at Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenerator.GenerateOperationAsync(OpenApiDocument document, ApiDescription apiDescription, SchemaRepository schemaRepository, Func`3 parametersGenerator, Func`3 bodyGenerator, Func`3 applyFilters)
+   at Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenerator.GenerateOperationAsync(OpenApiDocument document, ApiDescription apiDescription, SchemaRepository schemaRepository)
+   at Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenerator.GenerateOperationsAsync(OpenApiDocument document, IEnumerable`1 apiDescriptions, SchemaRepository schemaRepository)
+   at Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenerator.GeneratePathsAsync(OpenApiDocument document, IEnumerable`1 apiDescriptions, SchemaRepository schemaRepository, Func`4 operationsGenerator)
+   at Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenerator.GeneratePathsAsync(OpenApiDocument document, IEnumerable`1 apiDescriptions, SchemaRepository schemaRepository)
+   at Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenerator.GetSwaggerAsync(String documentName, String host, String basePath)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at WebApi.Middleware.ExceptionHandlingMiddleware.InvokeAsync(HttpContext context) in C:\Users\user\Desktop\C_SHARP\exam11\WebApi\Middleware\ExceptionHandlingMiddleware.cs:line 12
+2026-05-05 17:08:35.147 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5260/swagger/v1/swagger.json - 500 null application/json 16.0316ms
+2026-05-05 17:08:35.183 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5260/favicon.ico - null null
+2026-05-05 17:08:35.190 +03:00 [WRN] Failed to determine the https port for redirect.
+2026-05-05 17:08:35.242 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5260/favicon.ico - 404 0 null 59.1249ms
+2026-05-05 17:08:35.245 +03:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5260/favicon.ico, Response status code: 404
+2026-05-05 17:13:30.786 +03:00 [INF] Application is shutting down...
+2026-05-05 17:13:42.852 +03:00 [INF] User profile is available. Using 'C:\Users\user\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-05-05 17:13:44.415 +03:00 [INF] Executed DbCommand (59ms) [Parameters=[@__normalizedName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."ConcurrencyStamp", a."Name", a."NormalizedName"
+FROM "AspNetRoles" AS a
+WHERE a."NormalizedName" = @__normalizedName_0
+LIMIT 1
+2026-05-05 17:13:44.503 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[@__normalizedName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."ConcurrencyStamp", a."Name", a."NormalizedName"
+FROM "AspNetRoles" AS a
+WHERE a."NormalizedName" = @__normalizedName_0
+LIMIT 1
+2026-05-05 17:13:44.505 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."ConcurrencyStamp", a."Name", a."NormalizedName"
+FROM "AspNetRoles" AS a
+WHERE a."NormalizedName" = @__normalizedName_0
+LIMIT 1
+2026-05-05 17:13:44.522 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[@__normalizedEmail_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AccessFailedCount", a."AvatarUrl", a."Bio", a."ConcurrencyStamp", a."CreatedAt", a."Email", a."EmailConfirmed", a."FirstName", a."FullName", a."LastName", a."LockoutEnabled", a."LockoutEnd", a."NormalizedEmail", a."NormalizedUserName", a."PasswordHash", a."PhoneNumber", a."PhoneNumberConfirmed", a."SecurityStamp", a."TwoFactorEnabled", a."UserName"
+FROM "AspNetUsers" AS a
+WHERE a."NormalizedEmail" = @__normalizedEmail_0
+LIMIT 2
+2026-05-05 17:13:44.663 +03:00 [INF] Now listening on: http://localhost:5260
+2026-05-05 17:13:44.664 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-05 17:13:44.664 +03:00 [INF] Hosting environment: Development
+2026-05-05 17:13:44.664 +03:00 [INF] Content root path: C:\Users\user\Desktop\C_SHARP\exam11\WebApi
+2026-05-05 17:13:52.061 +03:00 [INF] Application is shutting down...
+2026-05-05 17:14:48.338 +03:00 [INF] User profile is available. Using 'C:\Users\user\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-05-05 17:14:50.684 +03:00 [INF] Executed DbCommand (91ms) [Parameters=[@__normalizedName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."ConcurrencyStamp", a."Name", a."NormalizedName"
+FROM "AspNetRoles" AS a
+WHERE a."NormalizedName" = @__normalizedName_0
+LIMIT 1
+2026-05-05 17:14:50.807 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[@__normalizedName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."ConcurrencyStamp", a."Name", a."NormalizedName"
+FROM "AspNetRoles" AS a
+WHERE a."NormalizedName" = @__normalizedName_0
+LIMIT 1
+2026-05-05 17:14:50.809 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."ConcurrencyStamp", a."Name", a."NormalizedName"
+FROM "AspNetRoles" AS a
+WHERE a."NormalizedName" = @__normalizedName_0
+LIMIT 1
+2026-05-05 17:14:50.831 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[@__normalizedEmail_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AccessFailedCount", a."AvatarUrl", a."Bio", a."ConcurrencyStamp", a."CreatedAt", a."Email", a."EmailConfirmed", a."FirstName", a."FullName", a."LastName", a."LockoutEnabled", a."LockoutEnd", a."NormalizedEmail", a."NormalizedUserName", a."PasswordHash", a."PhoneNumber", a."PhoneNumberConfirmed", a."SecurityStamp", a."TwoFactorEnabled", a."UserName"
+FROM "AspNetUsers" AS a
+WHERE a."NormalizedEmail" = @__normalizedEmail_0
+LIMIT 2
+2026-05-05 17:14:51.036 +03:00 [INF] Now listening on: http://localhost:5260
+2026-05-05 17:14:51.038 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-05 17:14:51.038 +03:00 [INF] Hosting environment: Development
+2026-05-05 17:14:51.038 +03:00 [INF] Content root path: C:\Users\user\Desktop\C_SHARP\exam11\WebApi
+2026-05-05 17:15:02.604 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5260/swagger/v1/swagger.json - null null
+2026-05-05 17:15:02.827 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5260/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 227.014ms
+2026-05-05 17:16:51.348 +03:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5260/api/auth/login - null null
+2026-05-05 17:16:51.358 +03:00 [INF] CORS policy execution successful.
+2026-05-05 17:16:51.360 +03:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5260/api/auth/login - 204 null null 11.0903ms
+2026-05-05 17:16:51.361 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5260/api/auth/login - application/json; charset=utf-8 56
+2026-05-05 17:16:51.363 +03:00 [INF] CORS policy execution successful.
+2026-05-05 17:16:51.364 +03:00 [WRN] Failed to determine the https port for redirect.
+2026-05-05 17:16:51.391 +03:00 [INF] Executing endpoint 'WebApi.Controllers.AuthController.Login (WebApi)'
+2026-05-05 17:16:51.411 +03:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Application.DTOs.AuthDTOs.LoginDto) on controller WebApi.Controllers.AuthController (WebApi).
+2026-05-05 17:16:51.487 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AccessFailedCount", a."AvatarUrl", a."Bio", a."ConcurrencyStamp", a."CreatedAt", a."Email", a."EmailConfirmed", a."FirstName", a."FullName", a."LastName", a."LockoutEnabled", a."LockoutEnd", a."NormalizedEmail", a."NormalizedUserName", a."PasswordHash", a."PhoneNumber", a."PhoneNumberConfirmed", a."SecurityStamp", a."TwoFactorEnabled", a."UserName"
+FROM "AspNetUsers" AS a
+WHERE a."NormalizedEmail" = @__normalizedEmail_0
+LIMIT 2
+2026-05-05 17:16:51.583 +03:00 [INF] Executing BadRequestObjectResult, writing value of type 'Application.Common.Result`1[[Application.DTOs.AuthDTOs.AuthResponseDto, Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-05-05 17:16:51.592 +03:00 [INF] Executed action WebApi.Controllers.AuthController.Login (WebApi) in 178.0694ms
+2026-05-05 17:16:51.593 +03:00 [INF] Executed endpoint 'WebApi.Controllers.AuthController.Login (WebApi)'
+2026-05-05 17:16:51.598 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5260/api/auth/login - 400 null application/json; charset=utf-8 237.1015ms
+2026-05-05 17:16:57.642 +03:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5260/api/auth/login - null null
+2026-05-05 17:16:57.642 +03:00 [INF] CORS policy execution successful.
+2026-05-05 17:16:57.642 +03:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5260/api/auth/login - 204 null null 0.6381ms
+2026-05-05 17:16:57.644 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5260/api/auth/login - application/json; charset=utf-8 57
+2026-05-05 17:16:57.644 +03:00 [INF] CORS policy execution successful.
+2026-05-05 17:16:57.647 +03:00 [INF] Executing endpoint 'WebApi.Controllers.AuthController.Login (WebApi)'
+2026-05-05 17:16:57.647 +03:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Application.DTOs.AuthDTOs.LoginDto) on controller WebApi.Controllers.AuthController (WebApi).
+2026-05-05 17:16:57.666 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AccessFailedCount", a."AvatarUrl", a."Bio", a."ConcurrencyStamp", a."CreatedAt", a."Email", a."EmailConfirmed", a."FirstName", a."FullName", a."LastName", a."LockoutEnabled", a."LockoutEnd", a."NormalizedEmail", a."NormalizedUserName", a."PasswordHash", a."PhoneNumber", a."PhoneNumberConfirmed", a."SecurityStamp", a."TwoFactorEnabled", a."UserName"
+FROM "AspNetUsers" AS a
+WHERE a."NormalizedEmail" = @__normalizedEmail_0
+LIMIT 2
+2026-05-05 17:16:57.754 +03:00 [INF] Executing BadRequestObjectResult, writing value of type 'Application.Common.Result`1[[Application.DTOs.AuthDTOs.AuthResponseDto, Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-05-05 17:16:57.754 +03:00 [INF] Executed action WebApi.Controllers.AuthController.Login (WebApi) in 107.0896ms
+2026-05-05 17:16:57.754 +03:00 [INF] Executed endpoint 'WebApi.Controllers.AuthController.Login (WebApi)'
+2026-05-05 17:16:57.755 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5260/api/auth/login - 400 null application/json; charset=utf-8 110.6035ms
+2026-05-05 17:17:02.341 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5260/api/auth/login - application/json; charset=utf-8 57
+2026-05-05 17:17:02.341 +03:00 [INF] CORS policy execution successful.
+2026-05-05 17:17:02.344 +03:00 [INF] Executing endpoint 'WebApi.Controllers.AuthController.Login (WebApi)'
+2026-05-05 17:17:02.345 +03:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Application.DTOs.AuthDTOs.LoginDto) on controller WebApi.Controllers.AuthController (WebApi).
+2026-05-05 17:17:02.355 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AccessFailedCount", a."AvatarUrl", a."Bio", a."ConcurrencyStamp", a."CreatedAt", a."Email", a."EmailConfirmed", a."FirstName", a."FullName", a."LastName", a."LockoutEnabled", a."LockoutEnd", a."NormalizedEmail", a."NormalizedUserName", a."PasswordHash", a."PhoneNumber", a."PhoneNumberConfirmed", a."SecurityStamp", a."TwoFactorEnabled", a."UserName"
+FROM "AspNetUsers" AS a
+WHERE a."NormalizedEmail" = @__normalizedEmail_0
+LIMIT 2
+2026-05-05 17:17:02.442 +03:00 [INF] Executing BadRequestObjectResult, writing value of type 'Application.Common.Result`1[[Application.DTOs.AuthDTOs.AuthResponseDto, Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-05-05 17:17:02.442 +03:00 [INF] Executed action WebApi.Controllers.AuthController.Login (WebApi) in 97.6871ms
+2026-05-05 17:17:02.442 +03:00 [INF] Executed endpoint 'WebApi.Controllers.AuthController.Login (WebApi)'
+2026-05-05 17:17:02.443 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5260/api/auth/login - 400 null application/json; charset=utf-8 102.0757ms
+2026-05-05 17:17:35.353 +03:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5260/api/auth/login - null null
+2026-05-05 17:17:35.353 +03:00 [INF] CORS policy execution successful.
+2026-05-05 17:17:35.353 +03:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5260/api/auth/login - 204 null null 0.3055ms
+2026-05-05 17:17:35.355 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5260/api/auth/login - application/json; charset=utf-8 50
+2026-05-05 17:17:35.355 +03:00 [INF] CORS policy execution successful.
+2026-05-05 17:17:35.356 +03:00 [INF] Executing endpoint 'WebApi.Controllers.AuthController.Login (WebApi)'
+2026-05-05 17:17:35.356 +03:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Application.DTOs.AuthDTOs.LoginDto) on controller WebApi.Controllers.AuthController (WebApi).
+2026-05-05 17:17:35.359 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AccessFailedCount", a."AvatarUrl", a."Bio", a."ConcurrencyStamp", a."CreatedAt", a."Email", a."EmailConfirmed", a."FirstName", a."FullName", a."LastName", a."LockoutEnabled", a."LockoutEnd", a."NormalizedEmail", a."NormalizedUserName", a."PasswordHash", a."PhoneNumber", a."PhoneNumberConfirmed", a."SecurityStamp", a."TwoFactorEnabled", a."UserName"
+FROM "AspNetUsers" AS a
+WHERE a."NormalizedEmail" = @__normalizedEmail_0
+LIMIT 2
+2026-05-05 17:17:35.359 +03:00 [INF] Executing BadRequestObjectResult, writing value of type 'Application.Common.Result`1[[Application.DTOs.AuthDTOs.AuthResponseDto, Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-05-05 17:17:35.360 +03:00 [INF] Executed action WebApi.Controllers.AuthController.Login (WebApi) in 3.8963ms
+2026-05-05 17:17:35.360 +03:00 [INF] Executed endpoint 'WebApi.Controllers.AuthController.Login (WebApi)'
+2026-05-05 17:17:35.361 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5260/api/auth/login - 400 null application/json; charset=utf-8 5.4922ms
+2026-05-05 17:17:48.564 +03:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5260/api/auth/login - null null
+2026-05-05 17:17:48.565 +03:00 [INF] CORS policy execution successful.
+2026-05-05 17:17:48.565 +03:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5260/api/auth/login - 204 null null 0.4541ms
+2026-05-05 17:17:48.566 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5260/api/auth/login - application/json; charset=utf-8 50
+2026-05-05 17:17:48.567 +03:00 [INF] CORS policy execution successful.
+2026-05-05 17:17:48.567 +03:00 [INF] Executing endpoint 'WebApi.Controllers.AuthController.Login (WebApi)'
+2026-05-05 17:17:48.567 +03:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Application.DTOs.AuthDTOs.LoginDto) on controller WebApi.Controllers.AuthController (WebApi).
+2026-05-05 17:17:48.569 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AccessFailedCount", a."AvatarUrl", a."Bio", a."ConcurrencyStamp", a."CreatedAt", a."Email", a."EmailConfirmed", a."FirstName", a."FullName", a."LastName", a."LockoutEnabled", a."LockoutEnd", a."NormalizedEmail", a."NormalizedUserName", a."PasswordHash", a."PhoneNumber", a."PhoneNumberConfirmed", a."SecurityStamp", a."TwoFactorEnabled", a."UserName"
+FROM "AspNetUsers" AS a
+WHERE a."NormalizedEmail" = @__normalizedEmail_0
+LIMIT 2
+2026-05-05 17:17:48.569 +03:00 [INF] Executing BadRequestObjectResult, writing value of type 'Application.Common.Result`1[[Application.DTOs.AuthDTOs.AuthResponseDto, Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-05-05 17:17:48.570 +03:00 [INF] Executed action WebApi.Controllers.AuthController.Login (WebApi) in 2.6614ms
+2026-05-05 17:17:48.570 +03:00 [INF] Executed endpoint 'WebApi.Controllers.AuthController.Login (WebApi)'
+2026-05-05 17:17:48.570 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5260/api/auth/login - 400 null application/json; charset=utf-8 3.3763ms
+2026-05-05 17:17:50.494 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5260/api/auth/login - application/json; charset=utf-8 50
+2026-05-05 17:17:50.494 +03:00 [INF] CORS policy execution successful.
+2026-05-05 17:17:50.494 +03:00 [INF] Executing endpoint 'WebApi.Controllers.AuthController.Login (WebApi)'
+2026-05-05 17:17:50.494 +03:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Application.DTOs.AuthDTOs.LoginDto) on controller WebApi.Controllers.AuthController (WebApi).
+2026-05-05 17:17:50.497 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AccessFailedCount", a."AvatarUrl", a."Bio", a."ConcurrencyStamp", a."CreatedAt", a."Email", a."EmailConfirmed", a."FirstName", a."FullName", a."LastName", a."LockoutEnabled", a."LockoutEnd", a."NormalizedEmail", a."NormalizedUserName", a."PasswordHash", a."PhoneNumber", a."PhoneNumberConfirmed", a."SecurityStamp", a."TwoFactorEnabled", a."UserName"
+FROM "AspNetUsers" AS a
+WHERE a."NormalizedEmail" = @__normalizedEmail_0
+LIMIT 2
+2026-05-05 17:17:50.497 +03:00 [INF] Executing BadRequestObjectResult, writing value of type 'Application.Common.Result`1[[Application.DTOs.AuthDTOs.AuthResponseDto, Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-05-05 17:17:50.498 +03:00 [INF] Executed action WebApi.Controllers.AuthController.Login (WebApi) in 3.4874ms
+2026-05-05 17:17:50.498 +03:00 [INF] Executed endpoint 'WebApi.Controllers.AuthController.Login (WebApi)'
+2026-05-05 17:17:50.498 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5260/api/auth/login - 400 null application/json; charset=utf-8 4.3873ms
+2026-05-05 17:19:00.128 +03:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5260/api/auth/register - null null
+2026-05-05 17:19:00.128 +03:00 [INF] CORS policy execution successful.
+2026-05-05 17:19:00.128 +03:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5260/api/auth/register - 204 null null 0.2144ms
+2026-05-05 17:19:00.129 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5260/api/auth/register - application/json; charset=utf-8 87
+2026-05-05 17:19:00.129 +03:00 [INF] CORS policy execution successful.
+2026-05-05 17:19:00.130 +03:00 [INF] Executing endpoint 'WebApi.Controllers.AuthController.Register (WebApi)'
+2026-05-05 17:19:00.134 +03:00 [INF] Route matched with {action = "Register", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Register(Application.DTOs.AuthDTOs.RegisterDto) on controller WebApi.Controllers.AuthController (WebApi).
+2026-05-05 17:19:00.141 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AccessFailedCount", a."AvatarUrl", a."Bio", a."ConcurrencyStamp", a."CreatedAt", a."Email", a."EmailConfirmed", a."FirstName", a."FullName", a."LastName", a."LockoutEnabled", a."LockoutEnd", a."NormalizedEmail", a."NormalizedUserName", a."PasswordHash", a."PhoneNumber", a."PhoneNumberConfirmed", a."SecurityStamp", a."TwoFactorEnabled", a."UserName"
+FROM "AspNetUsers" AS a
+WHERE a."NormalizedEmail" = @__normalizedEmail_0
+LIMIT 2
+2026-05-05 17:19:00.142 +03:00 [INF] Executing BadRequestObjectResult, writing value of type 'Application.Common.Result`1[[Application.DTOs.AuthDTOs.AuthResponseDto, Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-05-05 17:19:00.142 +03:00 [INF] Executed action WebApi.Controllers.AuthController.Register (WebApi) in 7.8365ms
+2026-05-05 17:19:00.142 +03:00 [INF] Executed endpoint 'WebApi.Controllers.AuthController.Register (WebApi)'
+2026-05-05 17:19:00.142 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5260/api/auth/register - 400 null application/json; charset=utf-8 12.6768ms
+2026-05-05 17:19:09.439 +03:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5260/api/auth/register - null null
+2026-05-05 17:19:09.439 +03:00 [INF] CORS policy execution successful.
+2026-05-05 17:19:09.440 +03:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5260/api/auth/register - 204 null null 0.3865ms
+2026-05-05 17:19:09.441 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5260/api/auth/register - application/json; charset=utf-8 85
+2026-05-05 17:19:09.441 +03:00 [INF] CORS policy execution successful.
+2026-05-05 17:19:09.441 +03:00 [INF] Executing endpoint 'WebApi.Controllers.AuthController.Register (WebApi)'
+2026-05-05 17:19:09.441 +03:00 [INF] Route matched with {action = "Register", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Register(Application.DTOs.AuthDTOs.RegisterDto) on controller WebApi.Controllers.AuthController (WebApi).
+2026-05-05 17:19:09.446 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AccessFailedCount", a."AvatarUrl", a."Bio", a."ConcurrencyStamp", a."CreatedAt", a."Email", a."EmailConfirmed", a."FirstName", a."FullName", a."LastName", a."LockoutEnabled", a."LockoutEnd", a."NormalizedEmail", a."NormalizedUserName", a."PasswordHash", a."PhoneNumber", a."PhoneNumberConfirmed", a."SecurityStamp", a."TwoFactorEnabled", a."UserName"
+FROM "AspNetUsers" AS a
+WHERE a."NormalizedEmail" = @__normalizedEmail_0
+LIMIT 2
+2026-05-05 17:19:09.449 +03:00 [INF] Executing BadRequestObjectResult, writing value of type 'Application.Common.Result`1[[Application.DTOs.AuthDTOs.AuthResponseDto, Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-05-05 17:19:09.450 +03:00 [INF] Executed action WebApi.Controllers.AuthController.Register (WebApi) in 8.0972ms
+2026-05-05 17:19:09.450 +03:00 [INF] Executed endpoint 'WebApi.Controllers.AuthController.Register (WebApi)'
+2026-05-05 17:19:09.450 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5260/api/auth/register - 400 null application/json; charset=utf-8 8.8286ms
+2026-05-05 17:19:19.970 +03:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5260/api/auth/register - null null
+2026-05-05 17:19:19.970 +03:00 [INF] CORS policy execution successful.
+2026-05-05 17:19:19.970 +03:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5260/api/auth/register - 204 null null 0.3432ms
+2026-05-05 17:19:19.972 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5260/api/auth/register - application/json; charset=utf-8 86
+2026-05-05 17:19:19.972 +03:00 [INF] CORS policy execution successful.
+2026-05-05 17:19:19.972 +03:00 [INF] Executing endpoint 'WebApi.Controllers.AuthController.Register (WebApi)'
+2026-05-05 17:19:19.972 +03:00 [INF] Route matched with {action = "Register", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Register(Application.DTOs.AuthDTOs.RegisterDto) on controller WebApi.Controllers.AuthController (WebApi).
+2026-05-05 17:19:19.975 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AccessFailedCount", a."AvatarUrl", a."Bio", a."ConcurrencyStamp", a."CreatedAt", a."Email", a."EmailConfirmed", a."FirstName", a."FullName", a."LastName", a."LockoutEnabled", a."LockoutEnd", a."NormalizedEmail", a."NormalizedUserName", a."PasswordHash", a."PhoneNumber", a."PhoneNumberConfirmed", a."SecurityStamp", a."TwoFactorEnabled", a."UserName"
+FROM "AspNetUsers" AS a
+WHERE a."NormalizedEmail" = @__normalizedEmail_0
+LIMIT 2
+2026-05-05 17:19:19.976 +03:00 [INF] Executing BadRequestObjectResult, writing value of type 'Application.Common.Result`1[[Application.DTOs.AuthDTOs.AuthResponseDto, Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-05-05 17:19:19.976 +03:00 [INF] Executed action WebApi.Controllers.AuthController.Register (WebApi) in 3.7354ms
+2026-05-05 17:19:19.976 +03:00 [INF] Executed endpoint 'WebApi.Controllers.AuthController.Register (WebApi)'
+2026-05-05 17:19:19.976 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5260/api/auth/register - 400 null application/json; charset=utf-8 4.3177ms
+2026-05-05 17:19:29.488 +03:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5260/api/auth/register - null null
+2026-05-05 17:19:29.488 +03:00 [INF] CORS policy execution successful.
+2026-05-05 17:19:29.488 +03:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5260/api/auth/register - 204 null null 0.4114ms
+2026-05-05 17:19:29.490 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5260/api/auth/register - application/json; charset=utf-8 87
+2026-05-05 17:19:29.490 +03:00 [INF] CORS policy execution successful.
+2026-05-05 17:19:29.490 +03:00 [INF] Executing endpoint 'WebApi.Controllers.AuthController.Register (WebApi)'
+2026-05-05 17:19:29.491 +03:00 [INF] Route matched with {action = "Register", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Register(Application.DTOs.AuthDTOs.RegisterDto) on controller WebApi.Controllers.AuthController (WebApi).
+2026-05-05 17:19:29.494 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AccessFailedCount", a."AvatarUrl", a."Bio", a."ConcurrencyStamp", a."CreatedAt", a."Email", a."EmailConfirmed", a."FirstName", a."FullName", a."LastName", a."LockoutEnabled", a."LockoutEnd", a."NormalizedEmail", a."NormalizedUserName", a."PasswordHash", a."PhoneNumber", a."PhoneNumberConfirmed", a."SecurityStamp", a."TwoFactorEnabled", a."UserName"
+FROM "AspNetUsers" AS a
+WHERE a."NormalizedEmail" = @__normalizedEmail_0
+LIMIT 2
+2026-05-05 17:19:29.601 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedUserName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AccessFailedCount", a."AvatarUrl", a."Bio", a."ConcurrencyStamp", a."CreatedAt", a."Email", a."EmailConfirmed", a."FirstName", a."FullName", a."LastName", a."LockoutEnabled", a."LockoutEnd", a."NormalizedEmail", a."NormalizedUserName", a."PasswordHash", a."PhoneNumber", a."PhoneNumberConfirmed", a."SecurityStamp", a."TwoFactorEnabled", a."UserName"
+FROM "AspNetUsers" AS a
+WHERE a."NormalizedUserName" = @__normalizedUserName_0
+LIMIT 1
+2026-05-05 17:19:29.793 +03:00 [INF] Executed DbCommand (16ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?', @p2='?', @p3='?', @p4='?' (DbType = DateTime), @p5='?', @p6='?' (DbType = Boolean), @p7='?', @p8='?', @p9='?', @p10='?' (DbType = Boolean), @p11='?' (DbType = DateTime), @p12='?', @p13='?', @p14='?', @p15='?', @p16='?' (DbType = Boolean), @p17='?', @p18='?' (DbType = Boolean), @p19='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "AspNetUsers" ("AccessFailedCount", "AvatarUrl", "Bio", "ConcurrencyStamp", "CreatedAt", "Email", "EmailConfirmed", "FirstName", "FullName", "LastName", "LockoutEnabled", "LockoutEnd", "NormalizedEmail", "NormalizedUserName", "PasswordHash", "PhoneNumber", "PhoneNumberConfirmed", "SecurityStamp", "TwoFactorEnabled", "UserName")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17, @p18, @p19)
+RETURNING "Id";
+2026-05-05 17:19:29.814 +03:00 [INF] Executed DbCommand (7ms) [Parameters=[@p20='?', @p21='?', @p22='?', @p23='?', @p24='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Students" ("Address", "AvatarUrl", "FirstName", "LastName", "UserId")
+VALUES (@p20, @p21, @p22, @p23, @p24)
+RETURNING "Id";
+2026-05-05 17:19:29.841 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedRoleName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."ConcurrencyStamp", a."Name", a."NormalizedName"
+FROM "AspNetRoles" AS a
+WHERE a."NormalizedName" = @__normalizedRoleName_0
+LIMIT 2
+2026-05-05 17:19:29.868 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[@__p_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT a."UserId", a."RoleId"
+FROM "AspNetUserRoles" AS a
+WHERE a."UserId" = @__p_0 AND a."RoleId" = @__p_1
+LIMIT 1
+2026-05-05 17:19:29.871 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedRoleName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."ConcurrencyStamp", a."Name", a."NormalizedName"
+FROM "AspNetRoles" AS a
+WHERE a."NormalizedName" = @__normalizedRoleName_0
+LIMIT 2
+2026-05-05 17:19:29.881 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedUserName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AccessFailedCount", a."AvatarUrl", a."Bio", a."ConcurrencyStamp", a."CreatedAt", a."Email", a."EmailConfirmed", a."FirstName", a."FullName", a."LastName", a."LockoutEnabled", a."LockoutEnd", a."NormalizedEmail", a."NormalizedUserName", a."PasswordHash", a."PhoneNumber", a."PhoneNumberConfirmed", a."SecurityStamp", a."TwoFactorEnabled", a."UserName"
+FROM "AspNetUsers" AS a
+WHERE a."NormalizedUserName" = @__normalizedUserName_0
+LIMIT 1
+2026-05-05 17:19:29.910 +03:00 [INF] Executed DbCommand (6ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = Int32), @p22='?' (DbType = Int32), @p2='?' (DbType = Int32), @p3='?', @p4='?', @p5='?', @p23='?', @p6='?' (DbType = DateTime), @p7='?', @p8='?' (DbType = Boolean), @p9='?', @p10='?', @p11='?', @p12='?' (DbType = Boolean), @p13='?' (DbType = DateTime), @p14='?', @p15='?', @p16='?', @p17='?', @p18='?' (DbType = Boolean), @p19='?', @p20='?' (DbType = Boolean), @p21='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "AspNetUserRoles" ("RoleId", "UserId")
+VALUES (@p0, @p1);
+UPDATE "AspNetUsers" SET "AccessFailedCount" = @p2, "AvatarUrl" = @p3, "Bio" = @p4, "ConcurrencyStamp" = @p5, "CreatedAt" = @p6, "Email" = @p7, "EmailConfirmed" = @p8, "FirstName" = @p9, "FullName" = @p10, "LastName" = @p11, "LockoutEnabled" = @p12, "LockoutEnd" = @p13, "NormalizedEmail" = @p14, "NormalizedUserName" = @p15, "PasswordHash" = @p16, "PhoneNumber" = @p17, "PhoneNumberConfirmed" = @p18, "SecurityStamp" = @p19, "TwoFactorEnabled" = @p20, "UserName" = @p21
+WHERE "Id" = @p22 AND "ConcurrencyStamp" = @p23;
+2026-05-05 17:19:29.912 +03:00 [INF] Зарегистрирован новый пользователь: abdymybinamak@gmail.com
+2026-05-05 17:19:29.968 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT a0."Name"
+FROM "AspNetUserRoles" AS a
+INNER JOIN "AspNetRoles" AS a0 ON a."RoleId" = a0."Id"
+WHERE a."UserId" = @__userId_0
+2026-05-05 17:19:30.013 +03:00 [INF] Executing OkObjectResult, writing value of type 'Application.Common.Result`1[[Application.DTOs.AuthDTOs.AuthResponseDto, Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-05-05 17:19:30.014 +03:00 [INF] Executed action WebApi.Controllers.AuthController.Register (WebApi) in 523.1612ms
+2026-05-05 17:19:30.014 +03:00 [INF] Executed endpoint 'WebApi.Controllers.AuthController.Register (WebApi)'
+2026-05-05 17:19:30.014 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5260/api/auth/register - 200 null application/json; charset=utf-8 523.8598ms
+2026-05-05 17:19:34.568 +03:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5260/api/auth/login - null null
+2026-05-05 17:19:34.568 +03:00 [INF] CORS policy execution successful.
+2026-05-05 17:19:34.568 +03:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5260/api/auth/login - 204 null null 0.4925ms
+2026-05-05 17:19:34.570 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5260/api/auth/login - application/json; charset=utf-8 57
+2026-05-05 17:19:34.570 +03:00 [INF] CORS policy execution successful.
+2026-05-05 17:19:34.570 +03:00 [INF] Executing endpoint 'WebApi.Controllers.AuthController.Login (WebApi)'
+2026-05-05 17:19:34.570 +03:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Application.DTOs.AuthDTOs.LoginDto) on controller WebApi.Controllers.AuthController (WebApi).
+2026-05-05 17:19:34.574 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AccessFailedCount", a."AvatarUrl", a."Bio", a."ConcurrencyStamp", a."CreatedAt", a."Email", a."EmailConfirmed", a."FirstName", a."FullName", a."LastName", a."LockoutEnabled", a."LockoutEnd", a."NormalizedEmail", a."NormalizedUserName", a."PasswordHash", a."PhoneNumber", a."PhoneNumberConfirmed", a."SecurityStamp", a."TwoFactorEnabled", a."UserName"
+FROM "AspNetUsers" AS a
+WHERE a."NormalizedEmail" = @__normalizedEmail_0
+LIMIT 2
+2026-05-05 17:19:34.701 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT a0."Name"
+FROM "AspNetUserRoles" AS a
+INNER JOIN "AspNetRoles" AS a0 ON a."RoleId" = a0."Id"
+WHERE a."UserId" = @__userId_0
+2026-05-05 17:19:34.702 +03:00 [INF] Пользователь abdymybinamak@gmail.com вошёл в систему
+2026-05-05 17:19:34.702 +03:00 [INF] Executing OkObjectResult, writing value of type 'Application.Common.Result`1[[Application.DTOs.AuthDTOs.AuthResponseDto, Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-05-05 17:19:34.702 +03:00 [INF] Executed action WebApi.Controllers.AuthController.Login (WebApi) in 132.1492ms
+2026-05-05 17:19:34.702 +03:00 [INF] Executed endpoint 'WebApi.Controllers.AuthController.Login (WebApi)'
+2026-05-05 17:19:34.702 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5260/api/auth/login - 200 null application/json; charset=utf-8 132.6771ms
+2026-05-05 17:21:37.074 +03:00 [INF] Application is shutting down...
+2026-05-05 17:28:21.736 +03:00 [INF] User profile is available. Using 'C:\Users\user\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-05-05 17:28:24.353 +03:00 [INF] Executed DbCommand (78ms) [Parameters=[@__normalizedName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."ConcurrencyStamp", a."Name", a."NormalizedName"
+FROM "AspNetRoles" AS a
+WHERE a."NormalizedName" = @__normalizedName_0
+LIMIT 1
+2026-05-05 17:28:24.473 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[@__normalizedName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."ConcurrencyStamp", a."Name", a."NormalizedName"
+FROM "AspNetRoles" AS a
+WHERE a."NormalizedName" = @__normalizedName_0
+LIMIT 1
+2026-05-05 17:28:24.475 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."ConcurrencyStamp", a."Name", a."NormalizedName"
+FROM "AspNetRoles" AS a
+WHERE a."NormalizedName" = @__normalizedName_0
+LIMIT 1
+2026-05-05 17:28:24.499 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[@__normalizedEmail_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AccessFailedCount", a."AvatarUrl", a."Bio", a."ConcurrencyStamp", a."CreatedAt", a."Email", a."EmailConfirmed", a."FirstName", a."FullName", a."LastName", a."LockoutEnabled", a."LockoutEnd", a."NormalizedEmail", a."NormalizedUserName", a."PasswordHash", a."PhoneNumber", a."PhoneNumberConfirmed", a."SecurityStamp", a."TwoFactorEnabled", a."UserName"
+FROM "AspNetUsers" AS a
+WHERE a."NormalizedEmail" = @__normalizedEmail_0
+LIMIT 2
+2026-05-05 17:28:24.676 +03:00 [INF] Now listening on: http://localhost:5260
+2026-05-05 17:28:24.678 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-05 17:28:24.679 +03:00 [INF] Hosting environment: Development
+2026-05-05 17:28:24.679 +03:00 [INF] Content root path: C:\Users\user\Desktop\C_SHARP\exam11\WebApi
+2026-05-05 17:28:32.384 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5260/swagger/v1/swagger.json - null null
+2026-05-05 17:28:32.633 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5260/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 251.488ms
+2026-05-05 17:55:11.832 +03:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5260/api/auth/forgot-password - null null
+2026-05-05 17:55:11.847 +03:00 [INF] CORS policy execution successful.
+2026-05-05 17:55:11.851 +03:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5260/api/auth/forgot-password - 204 null null 19.0933ms
+2026-05-05 17:55:11.853 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5260/api/auth/forgot-password - application/json; charset=utf-8 37
+2026-05-05 17:55:11.861 +03:00 [INF] CORS policy execution successful.
+2026-05-05 17:55:11.863 +03:00 [WRN] Failed to determine the https port for redirect.
+2026-05-05 17:55:11.933 +03:00 [INF] Executing endpoint 'WebApi.Controllers.AuthController.ForgotPassword (WebApi)'
+2026-05-05 17:55:11.970 +03:00 [INF] Route matched with {action = "ForgotPassword", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] ForgotPassword(Application.DTOs.AuthDTOs.ForgotPasswordDto) on controller WebApi.Controllers.AuthController (WebApi).
+2026-05-05 17:55:12.303 +03:00 [INF] Executed DbCommand (57ms) [Parameters=[@__normalizedEmail_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AccessFailedCount", a."AvatarUrl", a."Bio", a."ConcurrencyStamp", a."CreatedAt", a."Email", a."EmailConfirmed", a."FirstName", a."FullName", a."LastName", a."LockoutEnabled", a."LockoutEnd", a."NormalizedEmail", a."NormalizedUserName", a."PasswordHash", a."PhoneNumber", a."PhoneNumberConfirmed", a."SecurityStamp", a."TwoFactorEnabled", a."UserName"
+FROM "AspNetUsers" AS a
+WHERE a."NormalizedEmail" = @__normalizedEmail_0
+LIMIT 2
+2026-05-05 17:55:13.807 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5260/api/auth/forgot-password - application/json; charset=utf-8 37
+2026-05-05 17:55:13.808 +03:00 [INF] CORS policy execution successful.
+2026-05-05 17:55:13.810 +03:00 [INF] Executing endpoint 'WebApi.Controllers.AuthController.ForgotPassword (WebApi)'
+2026-05-05 17:55:13.810 +03:00 [INF] Route matched with {action = "ForgotPassword", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] ForgotPassword(Application.DTOs.AuthDTOs.ForgotPasswordDto) on controller WebApi.Controllers.AuthController (WebApi).
+2026-05-05 17:55:13.840 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[@__normalizedEmail_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AccessFailedCount", a."AvatarUrl", a."Bio", a."ConcurrencyStamp", a."CreatedAt", a."Email", a."EmailConfirmed", a."FirstName", a."FullName", a."LastName", a."LockoutEnabled", a."LockoutEnd", a."NormalizedEmail", a."NormalizedUserName", a."PasswordHash", a."PhoneNumber", a."PhoneNumberConfirmed", a."SecurityStamp", a."TwoFactorEnabled", a."UserName"
+FROM "AspNetUsers" AS a
+WHERE a."NormalizedEmail" = @__normalizedEmail_0
+LIMIT 2
+2026-05-05 17:55:16.955 +03:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5260/api/auth/forgot-password - null null
+2026-05-05 17:55:16.955 +03:00 [INF] CORS policy execution successful.
+2026-05-05 17:55:16.955 +03:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5260/api/auth/forgot-password - 204 null null 0.4446ms
+2026-05-05 17:55:16.956 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5260/api/auth/forgot-password - application/json; charset=utf-8 37
+2026-05-05 17:55:16.957 +03:00 [INF] CORS policy execution successful.
+2026-05-05 17:55:16.960 +03:00 [INF] Executing endpoint 'WebApi.Controllers.AuthController.ForgotPassword (WebApi)'
+2026-05-05 17:55:16.960 +03:00 [INF] Route matched with {action = "ForgotPassword", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] ForgotPassword(Application.DTOs.AuthDTOs.ForgotPasswordDto) on controller WebApi.Controllers.AuthController (WebApi).
+2026-05-05 17:55:16.981 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AccessFailedCount", a."AvatarUrl", a."Bio", a."ConcurrencyStamp", a."CreatedAt", a."Email", a."EmailConfirmed", a."FirstName", a."FullName", a."LastName", a."LockoutEnabled", a."LockoutEnd", a."NormalizedEmail", a."NormalizedUserName", a."PasswordHash", a."PhoneNumber", a."PhoneNumberConfirmed", a."SecurityStamp", a."TwoFactorEnabled", a."UserName"
+FROM "AspNetUsers" AS a
+WHERE a."NormalizedEmail" = @__normalizedEmail_0
+LIMIT 2
+2026-05-05 17:55:17.535 +03:00 [INF] Код сброса отправлен на abdymybinamakov@gmail.com
+2026-05-05 17:55:17.546 +03:00 [INF] Executing OkObjectResult, writing value of type 'Application.Common.Result`1[[System.Boolean, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-05-05 17:55:17.562 +03:00 [INF] Executed action WebApi.Controllers.AuthController.ForgotPassword (WebApi) in 5585.4208ms
+2026-05-05 17:55:17.562 +03:00 [INF] Executed endpoint 'WebApi.Controllers.AuthController.ForgotPassword (WebApi)'
+2026-05-05 17:55:17.572 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5260/api/auth/forgot-password - 200 null application/json; charset=utf-8 5718.1408ms
+2026-05-05 17:55:18.156 +03:00 [ERR] Ошибка при отправке кода сброса пароля
+System.Net.Mail.SmtpException: Mailbox unavailable. The server response was: 5.7.0 Too many emails per second. Please upgrade your plan https://mailtrap.io/billing/plans/testing
+   at System.Net.Mail.DataCommand.CheckResponse(SmtpStatusCode statusCode, String serverResponse)
+   at System.Net.Mail.DataCommand.EndSend(IAsyncResult result)
+   at System.Net.Mail.SendMailAsyncResult.SendDataCompleted(IAsyncResult result)
+--- End of stack trace from previous location ---
+   at System.Net.Mail.SendMailAsyncResult.End(IAsyncResult result)
+   at System.Net.Mail.SmtpClient.SendMailCallback(IAsyncResult result)
+--- End of stack trace from previous location ---
+   at Infrastructure.Services.AuthService.EmailService.SendAsync(String to, String subject, String body) in C:\Users\user\Desktop\C_SHARP\exam11\Infrastructure\Services\AuthService\EmailService.cs:line 31
+   at Infrastructure.Services.AuthService.AuthService.ForgotPasswordAsync(ForgotPasswordDto dto) in C:\Users\user\Desktop\C_SHARP\exam11\Infrastructure\Services\AuthService\AuthService.cs:line 118
+2026-05-05 17:55:18.194 +03:00 [INF] Executing OkObjectResult, writing value of type 'Application.Common.Result`1[[System.Boolean, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-05-05 17:55:18.196 +03:00 [INF] Executed action WebApi.Controllers.AuthController.ForgotPassword (WebApi) in 4385.038ms
+2026-05-05 17:55:18.196 +03:00 [INF] Executed endpoint 'WebApi.Controllers.AuthController.ForgotPassword (WebApi)'
+2026-05-05 17:55:18.197 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5260/api/auth/forgot-password - 200 null application/json; charset=utf-8 4389.5473ms
+2026-05-05 17:55:21.221 +03:00 [ERR] Ошибка при отправке кода сброса пароля
+System.Net.Mail.SmtpException: Mailbox unavailable. The server response was: 5.7.0 Too many emails per second. Please upgrade your plan https://mailtrap.io/billing/plans/testing
+   at System.Net.Mail.DataCommand.CheckResponse(SmtpStatusCode statusCode, String serverResponse)
+   at System.Net.Mail.DataCommand.EndSend(IAsyncResult result)
+   at System.Net.Mail.SendMailAsyncResult.SendDataCompleted(IAsyncResult result)
+--- End of stack trace from previous location ---
+   at System.Net.Mail.SendMailAsyncResult.End(IAsyncResult result)
+   at System.Net.Mail.SmtpClient.SendMailCallback(IAsyncResult result)
+--- End of stack trace from previous location ---
+   at Infrastructure.Services.AuthService.EmailService.SendAsync(String to, String subject, String body) in C:\Users\user\Desktop\C_SHARP\exam11\Infrastructure\Services\AuthService\EmailService.cs:line 31
+   at Infrastructure.Services.AuthService.AuthService.ForgotPasswordAsync(ForgotPasswordDto dto) in C:\Users\user\Desktop\C_SHARP\exam11\Infrastructure\Services\AuthService\AuthService.cs:line 118
+2026-05-05 17:55:21.222 +03:00 [INF] Executing OkObjectResult, writing value of type 'Application.Common.Result`1[[System.Boolean, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-05-05 17:55:21.222 +03:00 [INF] Executed action WebApi.Controllers.AuthController.ForgotPassword (WebApi) in 4262.1536ms
+2026-05-05 17:55:21.222 +03:00 [INF] Executed endpoint 'WebApi.Controllers.AuthController.ForgotPassword (WebApi)'
+2026-05-05 17:55:21.223 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5260/api/auth/forgot-password - 200 null application/json; charset=utf-8 4266.035ms
+2026-05-05 17:58:10.418 +03:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5260/api/auth/reset-password - null null
+2026-05-05 17:58:10.418 +03:00 [INF] CORS policy execution successful.
+2026-05-05 17:58:10.418 +03:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5260/api/auth/reset-password - 204 null null 0.638ms
+2026-05-05 17:58:10.421 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5260/api/auth/reset-password - application/json; charset=utf-8 115
+2026-05-05 17:58:10.421 +03:00 [INF] CORS policy execution successful.
+2026-05-05 17:58:10.421 +03:00 [INF] Executing endpoint 'WebApi.Controllers.AuthController.ResetPassword (WebApi)'
+2026-05-05 17:58:10.431 +03:00 [INF] Route matched with {action = "ResetPassword", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] ResetPassword(Application.DTOs.AuthDTOs.ResetPasswordDto) on controller WebApi.Controllers.AuthController (WebApi).
+2026-05-05 17:58:10.443 +03:00 [INF] Executing BadRequestObjectResult, writing value of type 'Application.Common.Result`1[[System.Boolean, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-05-05 17:58:10.443 +03:00 [INF] Executed action WebApi.Controllers.AuthController.ResetPassword (WebApi) in 12.7702ms
+2026-05-05 17:58:10.444 +03:00 [INF] Executed endpoint 'WebApi.Controllers.AuthController.ResetPassword (WebApi)'
+2026-05-05 17:58:10.444 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5260/api/auth/reset-password - 400 null application/json; charset=utf-8 23.1134ms
+2026-05-05 18:00:18.275 +03:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5260/api/auth/forgot-password - null null
+2026-05-05 18:00:18.275 +03:00 [INF] CORS policy execution successful.
+2026-05-05 18:00:18.275 +03:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5260/api/auth/forgot-password - 204 null null 0.4847ms
+2026-05-05 18:00:18.277 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5260/api/auth/forgot-password - application/json; charset=utf-8 37
+2026-05-05 18:00:18.277 +03:00 [INF] CORS policy execution successful.
+2026-05-05 18:00:18.277 +03:00 [INF] Executing endpoint 'WebApi.Controllers.AuthController.ForgotPassword (WebApi)'
+2026-05-05 18:00:18.277 +03:00 [INF] Route matched with {action = "ForgotPassword", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] ForgotPassword(Application.DTOs.AuthDTOs.ForgotPasswordDto) on controller WebApi.Controllers.AuthController (WebApi).
+2026-05-05 18:00:18.358 +03:00 [INF] Executed DbCommand (7ms) [Parameters=[@__normalizedEmail_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AccessFailedCount", a."AvatarUrl", a."Bio", a."ConcurrencyStamp", a."CreatedAt", a."Email", a."EmailConfirmed", a."FirstName", a."FullName", a."LastName", a."LockoutEnabled", a."LockoutEnd", a."NormalizedEmail", a."NormalizedUserName", a."PasswordHash", a."PhoneNumber", a."PhoneNumberConfirmed", a."SecurityStamp", a."TwoFactorEnabled", a."UserName"
+FROM "AspNetUsers" AS a
+WHERE a."NormalizedEmail" = @__normalizedEmail_0
+LIMIT 2
+2026-05-05 18:00:22.684 +03:00 [INF] Код сброса отправлен на abdymybinamakov@gmail.com
+2026-05-05 18:00:22.685 +03:00 [INF] Executing OkObjectResult, writing value of type 'Application.Common.Result`1[[System.Boolean, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-05-05 18:00:22.685 +03:00 [INF] Executed action WebApi.Controllers.AuthController.ForgotPassword (WebApi) in 4407.868ms
+2026-05-05 18:00:22.685 +03:00 [INF] Executed endpoint 'WebApi.Controllers.AuthController.ForgotPassword (WebApi)'
+2026-05-05 18:00:22.686 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5260/api/auth/forgot-password - 200 null application/json; charset=utf-8 4409.0186ms

@@ -3,6 +3,7 @@ using Application.DTOs.CourseDTOs;
 using Application.Interfaces.Repositories;
 using Domain.Entities;
 using Infrastructure.Data;
+using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Repositories;
@@ -61,6 +62,8 @@ public class CourseRepository(AppDbContext context) : ICourseRepository
         var query = context.Courses
             .Include(c => c.Category)
             .Include(c => c.Instructor)
+            .Include(c => c.Enrollments) 
+            .Include(c => c.Lessons)
             .AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(filter.Search))

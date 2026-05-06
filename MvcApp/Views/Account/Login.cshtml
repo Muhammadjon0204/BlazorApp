@@ -1,0 +1,69 @@
+﻿@model Application.DTOs.AuthDTOs.LoginDto
+
+@{
+    Layout = "_AuthLayout";
+    ViewData["Title"] = "Login";
+}
+
+<div class="auth-wrapper">
+    <!-- Кнопка Назад -->
+    <a href="/" class="back-button">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>Назад</span>
+    </a>
+
+    <div class="auth-card">
+        <div class="auth-header">
+            <div class="auth-logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <h2>С возвращением!</h2>
+            <p>Войдите, чтобы продолжить обучение</p>
+        </div>
+
+        <form asp-action="Login" method="post" class="auth-form">
+            
+            <!-- Email -->
+            <div class="form-group-custom">
+                <label>Email</label>
+                <div class="input-wrapper">
+                    <i class="fa-regular fa-envelope input-icon"></i>
+                    <input asp-for="Email" type="email" class="input-custom" placeholder="example@mail.com" required />
+                </div>
+                <span asp-validation-for="Email" class="text-danger-custom"></span>
+            </div>
+
+            <!-- Пароль -->
+            <div class="form-group-custom">
+                <label>Пароль</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-lock input-icon"></i>
+                    <input asp-for="Password" type="password" class="input-custom" placeholder="••••••••" required />
+                </div>
+                <div class="form-helper">
+                    <a asp-action="ForgotPassword" class="forgot-link">Забыли пароль?</a>
+                </div>
+                <span asp-validation-for="Password" class="text-danger-custom"></span>
+            </div>
+
+            <!-- Блок безопасности: общая ошибка -->
+            @if (!ViewData.ModelState.IsValid && ViewData.ModelState[""]?.Errors.Count > 0)
+            {
+                <div class="auth-alert">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    @* Здесь будет выводиться "Неверный логин или пароль" *@
+                    <div asp-validation-summary="ModelOnly"></div>
+                </div>
+            }
+
+            <button type="submit" class="btn-auth-submit">
+                <span>Войти в систему</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            <p>Нет аккаунта? <a asp-action="Register">Создать профиль</a></p>
+        </div>
+    </div>
+</div>

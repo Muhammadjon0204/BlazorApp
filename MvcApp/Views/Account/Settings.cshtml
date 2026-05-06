@@ -1,0 +1,339 @@
+﻿@model MvcApp.Models.UserSettingViewModel
+
+@{
+    ViewData["Title"] = "Настройки профиля";
+
+    @section Styles {
+        <link rel="stylesheet" href="~/css/settings.css" asp-append-version="true"/>
+    }
+}
+
+<div class="settings-page">
+
+    <section class="settings-hero">
+        <div>
+            <span class="settings-eyebrow">
+                <i class="fa-solid fa-user-gear"></i>
+                Аккаунт студента
+            </span>
+
+            <h1>Настройки профиля</h1>
+            <p>
+                Управляйте личными данными, аватаром, безопасностью и настройками аккаунта.
+            </p>
+        </div>
+
+        <div class="settings-hero-card">
+            <div class="hero-avatar">
+                @if (!string.IsNullOrEmpty(Model.AvatarUrl))
+                {
+                    <img src="@Model.AvatarUrl" id="heroAvatar"/>
+                }
+                else
+                {
+                    <span id="heroAvatarPlaceholder">
+                        @(Model.FirstName?[0])@(Model.LastName?[0])
+                    </span>
+                }
+            </div>
+
+            <div>
+                <strong>@Model.FirstName @Model.LastName</strong>
+                <small>@(string.IsNullOrWhiteSpace(Model.Bio) ? "Студент OnlineCourse" : Model.Bio)</small>
+            </div>
+        </div>
+    </section>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="settings-alert">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>@TempData["SuccessMessage"]</span>
+        </div>
+    }
+
+    <form asp-action="UpdateSettings" method="post" enctype="multipart/form-data" class="settings-form">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="settings-tabs">
+            <a href="#profile-section" class="settings-tab active">
+                <i class="fa-solid fa-id-card"></i>
+                Личные данные
+            </a>
+
+            <a href="#security-section" class="settings-tab">
+                <i class="fa-solid fa-shield-halved"></i>
+                Безопасность
+            </a>
+
+            <a href="#notifications-section" class="settings-tab">
+                <i class="fa-solid fa-bell"></i>
+                Уведомления
+            </a>
+        </div>
+
+        <section id="profile-section" class="settings-card">
+            <div class="card-heading">
+                <div>
+                    <span class="section-kicker">Профиль</span>
+                    <h2>Публичная информация</h2>
+                    <p>Эти данные будут отображаться в вашем учебном профиле.</p>
+                </div>
+            </div>
+
+            <div class="avatar-panel">
+                <div class="avatar-edit-container" id="mainAvatarContainer">
+                    @if (!string.IsNullOrEmpty(Model.AvatarUrl))
+                    {
+                        <img src="@Model.AvatarUrl" id="avatarImg">
+                    }
+                    else
+                    {
+                        <div class="avatar-letters big" id="avatarPlaceholder">
+                            @(Model.FirstName?[0])@(Model.LastName?[0])
+                        </div>
+                    }
+
+                    <label for="avatarInput" class="btn-camera-float" title="Изменить фото">
+                        <i class="fa-solid fa-camera"></i>
+                    </label>
+
+                    <button type="button"
+                            class="btn-delete-avatar @(!string.IsNullOrEmpty(Model.AvatarUrl) ? "visible" : "")"
+                            id="deleteAvatarBtn"
+                            title="Удалить фото">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+
+                    <input type="file" name="avatarFile" id="avatarInput" hidden accept="image/*">
+                    <input type="hidden" name="deleteAvatar" id="deleteAvatarFlag" value="false">
+                </div>
+
+                <div class="avatar-info">
+                    <h3>Ваш аватар</h3>
+                    <p>Лучше использовать квадратное изображение минимум 400x400px.</p>
+
+                    <label for="avatarInput" class="avatar-upload-btn">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        Загрузить фото
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="field-group">
+                    <label asp-for="FirstName">Имя</label>
+                    <div class="field-control">
+                        <i class="fa-regular fa-user"></i>
+                        <input asp-for="FirstName" placeholder="Введите имя"/>
+                    </div>
+                    <span asp-validation-for="FirstName" class="error-msg"></span>
+                </div>
+
+                <div class="field-group">
+                    <label asp-for="LastName">Фамилия</label>
+                    <div class="field-control">
+                        <i class="fa-regular fa-user"></i>
+                        <input asp-for="LastName" placeholder="Введите фамилию"/>
+                    </div>
+                    <span asp-validation-for="LastName" class="error-msg"></span>
+                </div>
+
+                <div class="field-group full-width">
+                    <label asp-for="Bio">О себе</label>
+                    <textarea asp-for="Bio" rows="5"
+                              placeholder="Напишите коротко о себе, своих целях или навыках..."></textarea>
+                    <span asp-validation-for="Bio" class="error-msg"></span>
+                </div>
+            </div>
+        </section>
+
+        <section id="security-section" class="settings-card">
+            <div class="card-heading">
+                <div>
+                    <span class="section-kicker">Безопасность</span>
+                    <h2>Смена пароля</h2>
+                    <p>Для изменения пароля сначала введите текущий пароль.</p>
+                </div>
+            </div>
+
+            <div class="security-layout">
+                <div class="security-note">
+                    <div class="security-icon">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <h3>Защитите аккаунт</h3>
+                    <p>
+                        Используйте пароль минимум из 6 символов. Лучше смешивать буквы,
+                        цифры и специальные символы.
+                    </p>
+                </div>
+
+                <div class="security-fields">
+                    <div class="field-group full-width">
+                        <label>Email</label>
+                        <div class="field-control readonly">
+                            <i class="fa-regular fa-envelope"></i>
+                            <input asp-for="Email" readonly/>
+                        </div>
+                    </div>
+
+                    <div class="field-group full-width">
+                        <label asp-for="OldPassword">Текущий пароль</label>
+                        <div class="field-control">
+                            <i class="fa-solid fa-lock-open"></i>
+                            <input asp-for="OldPassword" type="password" placeholder="Введите текущий пароль"/>
+                        </div>
+                        <span asp-validation-for="OldPassword" class="error-msg"></span>
+                    </div>
+
+                    <div class="field-group">
+                        <label asp-for="NewPassword">Новый пароль</label>
+                        <div class="field-control">
+                            <i class="fa-solid fa-key"></i>
+                            <input asp-for="NewPassword" type="password" placeholder="Минимум 6 знаков"/>
+                        </div>
+                        <span asp-validation-for="NewPassword" class="error-msg"></span>
+                    </div>
+
+                    <div class="field-group">
+                        <label asp-for="ConfirmPassword">Повтор пароля</label>
+                        <div class="field-control">
+                            <i class="fa-solid fa-check-double"></i>
+                            <input asp-for="ConfirmPassword" type="password" placeholder="Повторите пароль"/>
+                        </div>
+                        <span asp-validation-for="ConfirmPassword" class="error-msg"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="notifications-section" class="settings-card">
+            <div class="card-heading">
+                <div>
+                    <span class="section-kicker">Уведомления</span>
+                    <h2>Настройки уведомлений</h2>
+                    <p>Позже сюда можно добавить email-уведомления, напоминания и активность курсов.</p>
+                </div>
+            </div>
+
+            <div class="empty-setting">
+                <i class="fa-regular fa-bell"></i>
+                <div>
+                    <h3>Пока нет активных настроек</h3>
+                    <p>Эту секцию можно подключить позже, когда появятся уведомления по курсам.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="settings-footer">
+            <button type="submit" class="btn-primary-save">
+                <i class="fa-solid fa-floppy-disk"></i>
+                Сохранить изменения
+            </button>
+
+            <a asp-controller="Home" asp-action="Index" class="btn-secondary-back">
+                Вернуться назад
+            </a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        document.querySelectorAll('.settings-tab').forEach(link => {
+            link.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+
+                if (href && href.startsWith('#')) {
+                    e.preventDefault();
+
+                    document.querySelector(href)?.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+
+                    document.querySelectorAll('.settings-tab')
+                        .forEach(x => x.classList.remove('active'));
+
+                    this.classList.add('active');
+                }
+            });
+        });
+
+        document.getElementById('avatarInput')?.addEventListener('change', function (evt) {
+            const file = evt.target.files?.[0];
+            if (!file || !FileReader) return;
+
+            const reader = new FileReader();
+
+            reader.onload = function () {
+                const mainContainer = document.getElementById('mainAvatarContainer');
+                const currentImg = document.getElementById('avatarImg');
+                const placeholder = document.getElementById('avatarPlaceholder');
+
+                if (placeholder) placeholder.remove();
+
+                if (currentImg) {
+                    currentImg.src = reader.result;
+                } else {
+                    const newImg = document.createElement('img');
+                    newImg.src = reader.result;
+                    newImg.id = 'avatarImg';
+                    mainContainer.prepend(newImg);
+                }
+
+                const heroAvatar = document.getElementById('heroAvatar');
+                const heroPlaceholder = document.getElementById('heroAvatarPlaceholder');
+
+                if (heroPlaceholder) heroPlaceholder.remove();
+
+                if (heroAvatar) {
+                    heroAvatar.src = reader.result;
+                } else {
+                    const hero = document.querySelector('.hero-avatar');
+                    const heroImg = document.createElement('img');
+                    heroImg.src = reader.result;
+                    heroImg.id = 'heroAvatar';
+                    hero.appendChild(heroImg);
+                }
+
+                document.getElementById('deleteAvatarBtn')?.classList.add('visible');
+                document.getElementById('deleteAvatarFlag').value = 'false';
+            };
+
+            reader.readAsDataURL(file);
+        });
+
+        document.getElementById('deleteAvatarBtn')?.addEventListener('click', function () {
+            document.getElementById('avatarImg')?.remove();
+            document.getElementById('heroAvatar')?.remove();
+
+            const mainContainer = document.getElementById('mainAvatarContainer');
+
+            if (!document.getElementById('avatarPlaceholder')) {
+                const letters = document.createElement('div');
+                letters.className = 'avatar-letters big';
+                letters.id = 'avatarPlaceholder';
+                letters.textContent = '@(Model.FirstName?[0])@(Model.LastName?[0])';
+                mainContainer.prepend(letters);
+            }
+
+            const hero = document.querySelector('.hero-avatar');
+
+            if (!document.getElementById('heroAvatarPlaceholder')) {
+                const span = document.createElement('span');
+                span.id = 'heroAvatarPlaceholder';
+                span.textContent = '@(Model.FirstName?[0])@(Model.LastName?[0])';
+                hero.appendChild(span);
+            }
+
+            this.classList.remove('visible');
+
+            document.getElementById('avatarInput').value = '';
+            document.getElementById('deleteAvatarFlag').value = 'true';
+        });
+    </script>
+
+    <partial name="_ValidationScriptsPartial"/>
+}

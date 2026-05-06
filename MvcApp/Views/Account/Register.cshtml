@@ -1,0 +1,75 @@
+﻿@model Application.DTOs.AuthDTOs.RegisterDto
+
+@{
+    Layout = "_AuthLayout";
+    ViewData["Title"] = "Register";
+}
+
+<div class="auth-wrapper">
+    <!-- Кнопка Назад -->
+    <a href="/" class="back-button">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>На главную</span>
+    </a>
+
+    <div class="auth-card">
+        <div class="auth-header">
+            <div class="auth-logo">
+                <i class="fa-solid fa-user-plus"></i>
+            </div>
+            <h2>Создать профиль</h2>
+            <p>Присоединяйтесь к нашей библиотеке</p>
+        </div>
+
+        <form asp-action="Register" method="post" class="auth-form">
+            
+            <!-- Имя пользователя или ФИО -->
+            <div class="form-group-custom">
+                <label>Имя пользователя</label>
+                <div class="input-wrapper">
+                    <i class="fa-regular fa-user input-icon"></i>
+                    <input asp-for="FullName" class="input-custom" placeholder="Иван Иванов" required/>
+                </div>
+                <span asp-validation-for="FullName" class="text-danger-custom"></span>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group-custom">
+                <label>Email адрес</label>
+                <div class="input-wrapper">
+                    <i class="fa-regular fa-envelope input-icon"></i>
+                    <input asp-for="Email" type="email" class="input-custom" placeholder="example@mail.com" required/>
+                </div>
+                <span asp-validation-for="Email" class="text-danger-custom"></span>
+            </div>
+
+            <!-- Пароль -->
+            <div class="form-group-custom">
+                <label>Пароль</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-lock input-icon"></i>
+                    <input asp-for="Password" type="password" class="input-custom" placeholder="••••••••" required/>
+                </div>
+                <span asp-validation-for="Password" class="text-danger-custom"></span>
+            </div>
+
+            <!-- Блок профессиональной ошибки (Validation Summary) -->
+            @if (!ViewData.ModelState.IsValid && ViewData.ModelState[""]?.Errors.Count > 0)
+            {
+                <div class="auth-alert">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <div asp-validation-summary="ModelOnly"></div>
+                </div>
+            }
+
+            <button type="submit" class="btn-auth-submit">
+                <span>Зарегистрироваться</span>
+                <i class="fa-solid fa-check"></i>
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            <p>Уже есть аккаунт? <a asp-action="Login">Войти</a></p>
+        </div>
+    </div>
+</div>

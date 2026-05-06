@@ -1,0 +1,153 @@
+﻿@model List<Application.DTOs.CourseDTOs.GetCourseDto>
+
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Курсы";
+}
+
+<div class="admin-page-head">
+    <div>
+        <h2>Курсы</h2>
+        <p>Управление всеми курсами платформы</p>
+    </div>
+
+    <a asp-action="Create" class="admin-btn-primary">
+        <i class="fa-solid fa-plus"></i>
+        Добавить курс
+    </a>
+</div>
+
+<div class="courses-grid">
+    @foreach (var course in Model)
+    {
+        <article class="admin-course-card">
+            <div class="admin-course-cover">
+                @if (!string.IsNullOrWhiteSpace(course.ImageUrl))
+                {
+                    <img src="@course.ImageUrl" alt="@course.Title" />
+                }
+                else
+                {
+                    <div class="admin-course-placeholder">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>OnlineCourse</span>
+                    </div>
+                }
+
+                <span class="admin-course-level">@course.Level</span>
+
+                <span class="admin-course-status @(course.IsPublished ? "published" : "draft")">
+                    @(course.IsPublished ? "Published" : "Draft")
+                </span>
+            </div>
+
+            <div class="admin-course-body">
+                <div class="admin-course-category">
+                    <i class="fa-solid fa-layer-group"></i>
+                    @course.CategoryName
+                </div>
+
+                <h3>@course.Title</h3>
+
+                <p>
+                    @(string.IsNullOrWhiteSpace(course.Description)
+                        ? "Описание курса пока не добавлено."
+                        : course.Description)
+                </p>
+
+                <div class="admin-course-meta">
+                    <span>
+                        <i class="fa-regular fa-user"></i>
+                        @course.InstructorName
+                    </span>
+
+                    <strong>$@course.Price.ToString("0.00")</strong>
+                </div>
+            </div>
+
+            <div class="admin-course-actions three">
+                
+                <button type="button"
+                        class="admin-course-btn edit"
+                        onclick="openEditModal(@course.Id, '@course.Title', '@course.Description', @course.Price, '@course.Level', @course.CategoryId, @course.InstructorId)">
+                    <i class="fa-solid fa-pen"></i>
+                    Edit
+                </button>
+
+                <form asp-area="Admin"
+                      asp-controller="Courses"
+                      asp-action="Publish"
+                      asp-route-id="@course.Id"
+                      method="post">
+                    @Html.AntiForgeryToken()
+
+                    <button type="submit" class="admin-course-btn publish">
+                        <i class="fa-solid @(course.IsPublished ? "fa-eye-slash" : "fa-eye")"></i>
+                        @(course.IsPublished ? "UnActive" : "Publish")
+                    </button>
+                </form>
+                
+                <form asp-action="Delete"
+                      asp-route-id="@course.Id"
+                      method="post"
+                      onsubmit="return confirm('Удалить курс «@course.Title»?');">
+                    @Html.AntiForgeryToken()
+
+                    <button type="submit" class="admin-course-btn delete">
+                        <i class="fa-solid fa-trash"></i>
+                        Delete
+                    </button>
+                </form>
+            </div>
+        </article>
+    }
+</div>
+<div class="admin-edit-modal" id="editCourseModal">
+    <div class="admin-edit-modal-content">
+        
+        <h2>Редактировать курс</h2>
+
+        <form method="post" asp-action="Edit" id="editCourseForm" class="admin-edit-form" enctype="multipart/form-data">
+             @Html.AntiForgeryToken()
+
+            <input type="hidden" name="id" id="editId"/>
+
+            <input type="text" name="Title" id="editTitle" placeholder="Название" required/>
+
+            <textarea name="Description" id="editDescription" placeholder="Описание"></textarea>
+
+            <input type="number" name="Price" id="editPrice" placeholder="Цена" required/>
+
+            <select name="Level" id="editLevel">
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+            </select>
+            
+            <select name="InstructorId" id="editInstructor">
+                @foreach (var instructor in (List<SelectListItem>)ViewBag.Instructors)
+                {
+                    <option value="@instructor.Value">@instructor.Text</option>
+                }
+            </select>
+
+            <label class="admin-edit-upload">
+                <i class="fa-solid fa-image"></i>
+                <span>Изменить фото курса</span>
+                <input type="file" name="ImageUrl" accept="image/*" hidden id="editImageInput" />
+            </label>
+            
+            <select name="CategoryId" id="editCategory">
+                @foreach (var c in (List<GetCategoryDto>)ViewBag.Categories)
+                {
+                    <option value="@c.Id">@c.Name</option>
+                }
+            </select>
+
+            <div class="admin-modal-actions">
+                <button type="submit" class="admin-btn-primary">Сохранить</button>
+                <button type="button" class="admin-btn-cancel" onclick="closeEditModal()">Отмена</button> </div>
+        </form>
+    </div>
+</div>

@@ -19,6 +19,7 @@ public class CategoryService(ICategoryRepository repository, ILogger<CategorySer
 
             var result = list.Select(c => new GetCategoryDto()
             {
+                Id=c.Id,
                 Name = c.Name,
                 Description = c.Description,
             }).ToList();
@@ -45,6 +46,7 @@ public class CategoryService(ICategoryRepository repository, ILogger<CategorySer
 
             return Result<GetCategoryDto>.Success(new GetCategoryDto()
             {
+                Id=category.Id,
                 Name = category.Name,
                 Description = category.Description,
             });

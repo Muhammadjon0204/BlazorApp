@@ -1,0 +1,140 @@
+﻿@model MvcApp.Areas.Admin.Controllers.InstructorDetailsVm
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Профиль инструктора";
+}
+
+<div class="admin-page-head">
+    <div>
+        <h2>@Model.FullName</h2>
+        <p>@Model.Email</p>
+    </div>
+
+    <a asp-area="Admin" asp-controller="Instructors" asp-action="Index" class="admin-btn admin-btn-secondary">
+        <i class="fa-solid fa-arrow-left"></i>
+        Назад
+    </a>
+</div>
+
+<div class="instructor-profile-card">
+    <div class="instructor-profile-avatar">
+        @Model.FullName.Substring(0, 1).ToUpper()
+    </div>
+
+    <div class="instructor-profile-info">
+        <h3>@Model.FullName</h3>
+        <p>@Model.Email</p>
+        <span>@(string.IsNullOrWhiteSpace(Model.Bio) ? "Bio пока не добавлено" : Model.Bio)</span>
+    </div>
+
+    <div class="instructor-profile-stats">
+        <div>
+            <strong>@Model.Courses.Count</strong>
+            <span>Курсы</span>
+        </div>
+        <div>
+            <strong>@Model.Courses.Sum(c => c.StudentsCount)</strong>
+            <span>Студенты</span>
+        </div>
+        <div>
+            <strong>@Model.Courses.Sum(c => c.LessonsCount)</strong>
+            <span>Уроки</span>
+        </div>
+    </div>
+</div>
+
+@if (!Model.Courses.Any())
+{
+    <div class="admin-empty">
+        <div class="admin-empty-icon">
+            <i class="fa-solid fa-book-open"></i>
+        </div>
+        <h3>Курсов пока нет</h3>
+        <p>Этому инструктору ещё не назначены курсы.</p>
+    </div>
+}
+else
+{
+    <div class="instructor-course-list">
+        @foreach (var course in Model.Courses)
+        {
+            <div class="instructor-course-item">
+                <button type="button" class="instructor-course-toggle">
+                    <div>
+                        <h3>@course.Title</h3>
+                        <p>@course.CategoryName</p>
+                    </div>
+
+                    <div class="instructor-course-meta">
+                        <span><i class="fa-solid fa-users"></i> @course.StudentsCount студентов</span>
+                        <span><i class="fa-solid fa-play-circle"></i> @course.LessonsCount уроков</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                </button>
+
+                <div class="instructor-course-panel">
+                    <div class="instructor-course-columns">
+                        <div class="instructor-course-box">
+                            <h4>Студенты курса</h4>
+
+                            @if (!course.Students.Any())
+                            {
+                                <p class="instructor-empty-text">Пока нет активных студентов.</p>
+                            }
+                            else
+                            {
+                                @foreach (var student in course.Students)
+                                {
+                                    <div class="instructor-student-row">
+                                        <div>
+                                            <strong>@student.FullName</strong>
+                                            <span>@student.Email</span>
+                                        </div>
+
+                                        <div class="student-progress">
+                                            <span>@student.Progress%</span>
+                                            <div>
+                                                <i style="width:@student.Progress%"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                        </div>
+
+                        <div class="instructor-course-box">
+                            <h4>Уроки курса</h4>
+
+                            @if (!course.Lessons.Any())
+                            {
+                                <p class="instructor-empty-text">Уроки ещё не добавлены.</p>
+                            }
+                            else
+                            {
+                                @foreach (var lesson in course.Lessons)
+                                {
+                                    <div class="instructor-lesson-row">
+                                        <span>@lesson.Order</span>
+                                        <strong>@lesson.Title</strong>
+                                    </div>
+                                }
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@section Scripts {
+    <script>
+        document.querySelectorAll('.instructor-course-toggle').forEach(button => {
+            button.addEventListener('click', function () {
+                const item = this.closest('.instructor-course-item');
+                item.classList.toggle('open');
+            });
+        });
+    </script>
+}

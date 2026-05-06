@@ -10,6 +10,7 @@ namespace Application.Services;
 public class LessonService(
     ILessonRepository repository,
     ICourseRepository courseRepository,
+    IFileService fileService,
     ILogger<LessonService> logger) : ILessonService
 {
     public async Task<Result<List<GetLessonDto>>> GetByCourseIdAsync(int courseId)
@@ -27,6 +28,7 @@ public class LessonService(
                 Title = l.Title,
                 Description = l.Description,
                 VideoUrl = l.VideoUrl,
+                MaterialUrl = l.MaterialPath,
                 Order = l.Order,
                 CreatedAt = l.CreatedAt
             }).ToList();
@@ -76,11 +78,22 @@ public class LessonService(
             if (course == null)
                 return Result<GetLessonDto>.NotFound($"Курс с Id {courseId} не найден");
 
+            string? videoPath = null;
+            if (dto.VideoUrl != null)
+            {
+                videoPath = await fileService.SaveFileAsync(dto.VideoUrl, "lessons/videos");
+            }
+
+            string? materialPath = null;
+            if (dto.MaterialUrl != null)
+                materialPath = await fileService.SaveFileAsync(dto.MaterialUrl, "lessons/materials");
+
             var entity = new Lesson
             {
                 Title = dto.Title,
                 Description = dto.Description,
-                VideoUrl = dto.VideoUrl,
+                VideoUrl = videoPath,
+                MaterialPath = materialPath,
                 Order = dto.Order,
                 CourseId = courseId,
                 CreatedAt = DateTime.UtcNow
@@ -95,6 +108,7 @@ public class LessonService(
                 Title = created.Title,
                 Description = created.Description,
                 VideoUrl = created.VideoUrl,
+                MaterialUrl = created.MaterialPath,
                 Order = created.Order,
                 CreatedAt = created.CreatedAt
             });
@@ -117,9 +131,22 @@ public class LessonService(
                 return Result<GetLessonDto>.NotFound($"Урок с Id {id} не найден");
             }
 
+            if (dto.VideoUrl != null)
+            {
+                fileService.DeleteFile(exist.VideoUrl);
+
+                exist.VideoUrl = await fileService.SaveFileAsync(dto.VideoUrl, "lessons/videos");
+            }
+
+            if (dto.MaterialUrl != null)
+            {
+                fileService.DeleteFile(exist.MaterialPath);
+
+                exist.MaterialPath = await fileService.SaveFileAsync(dto.MaterialUrl, "lessons/materials");
+            }
+
             exist.Title = dto.Title;
             exist.Description = dto.Description;
-            exist.VideoUrl = dto.VideoUrl;
             exist.Order = dto.Order;
 
             var updated = await repository.UpdateAsync(exist);
@@ -150,6 +177,9 @@ public class LessonService(
                 logger.LogWarning("Урок с Id {Id} не найден при удалении", id);
                 return Result<bool>.NotFound($"Урок с Id {id} не найден");
             }
+
+            fileService.DeleteFile(exist.VideoUrl);
+            fileService.DeleteFile(exist.MaterialPath);
 
             await repository.DeleteAsync(exist);
             return Result<bool>.Success(true);

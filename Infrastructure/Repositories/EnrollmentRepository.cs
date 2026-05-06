@@ -57,7 +57,13 @@ public class EnrollmentRepository(AppDbContext context) : IEnrollmentRepository
     public async Task<List<Enrollment>> GetByStudentIdAsync(int studentId)
     {
         return await context.Enrollments
+            .Include(e => e.Student)
             .Include(e => e.Course)
+            .ThenInclude(c => c.Instructor)
+            .Include(e => e.Course)
+            .ThenInclude(c => c.Category)
+            .Include(e => e.Course)
+            .ThenInclude(c => c.Lessons)
             .Where(e => e.StudentId == studentId)
             .AsNoTracking()
             .ToListAsync();

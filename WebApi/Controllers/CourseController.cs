@@ -1,4 +1,5 @@
-﻿using Application.DTOs.CourseDTOs;
+﻿using System.Security.Claims;
+using Application.DTOs.CourseDTOs;
 using Application.Interfaces.Services;
 using Domain.Constants;
 using Microsoft.AspNetCore.Authorization;
@@ -26,7 +27,8 @@ public class CourseController(ICourseService courseService) : ControllerBase
 
     [Authorize(Roles = $"{UserRole.Instructor},{UserRole.Admin}")]
     [HttpPost]
-    public async Task<IActionResult> Add([FromBody] AddCourseDto dto)
+    [Consumes("multipart/form-data")]
+    public async Task<IActionResult> Add([FromForm] AddCourseDto dto)
     {
         var result = await courseService.AddAsync(dto);
         return result.IsSuccess ? Ok(result) : BadRequest(result);
@@ -34,7 +36,8 @@ public class CourseController(ICourseService courseService) : ControllerBase
 
     [Authorize(Roles = $"{UserRole.Instructor},{UserRole.Admin}")]
     [HttpPut("{id}")]
-    public async Task<IActionResult> Update(int id, [FromBody] UpdateCourseDto dto)
+    [Consumes("multipart/form-data")]
+    public async Task<IActionResult> Update(int id, [FromForm] UpdateCourseDto dto)
     {
         var result = await courseService.UpdateAsync(id, dto);
         return result.IsSuccess ? Ok(result) : BadRequest(result);
@@ -58,6 +61,7 @@ public class CourseController(ICourseService courseService) : ControllerBase
 
     [Authorize(Roles = UserRole.Instructor)]
     [HttpPost("{id}/thumbnail")]
+    [Consumes("multipart/form-data")]
     public async Task<IActionResult> UploadThumbnail(int id, IFormFile file)
     {
         var allowedTypes = new[] { "image/jpeg", "image/png" };
@@ -67,17 +71,29 @@ public class CourseController(ICourseService courseService) : ControllerBase
         if (file.Length > 5 * 1024 * 1024)
             return BadRequest(new { message = "Файл не должен превышать 5MB" });
 
-        var uploadsPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "uploads", "thumbnails");
-        Directory.CreateDirectory(uploadsPath);
+        var result = await courseService.UpdateThumbnailAsync(id, file);
 
-        var ext = Path.GetExtension(file.FileName);
-        var fileName = $"{id}_{DateTimeOffset.UtcNow.ToUnixTimeSeconds()}{ext}";
-        var filePath = Path.Combine(uploadsPath, fileName);
+        if (!result.IsSuccess)
+            return result.Message != null && result.Message.Contains("не найден")
+                ? NotFound(result)
+                : BadRequest(result);
 
-        await using var stream = new FileStream(filePath, FileMode.Create);
-        await file.CopyToAsync(stream);
+        return Ok(new { imageUrl = result });
+    }
 
-        var imageUrl = $"/uploads/thumbnails/{fileName}";
-        return Ok(new { imageUrl });
+    [Authorize]
+    [HttpGet("available")]
+    public async Task<IActionResult> GetAvailable([FromQuery] CourseFilterDto filter)
+    {
+        int? studentId = null;
+
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+        if (int.TryParse(userId, out var parsedStudentId))
+            studentId = parsedStudentId;
+
+        var result = await courseService.GetAvailableCoursesForUserAsync(studentId, filter);
+
+        return result.IsSuccess ? Ok(result) : BadRequest(result);
     }
 }

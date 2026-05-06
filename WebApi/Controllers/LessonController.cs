@@ -28,7 +28,7 @@ public class LessonController(ILessonService lessonService) : ControllerBase
 
     [Authorize(Roles = UserRole.Instructor)]
     [HttpPost]
-    public async Task<IActionResult> Add(int courseId, [FromBody] AddLessonDto dto)
+    public async Task<IActionResult> Add(int courseId, [FromForm] AddLessonDto dto)
     {
         var result = await lessonService.AddAsync(courseId, dto);
         return result.IsSuccess ? Ok(result) : BadRequest(result);
@@ -36,7 +36,7 @@ public class LessonController(ILessonService lessonService) : ControllerBase
 
     [Authorize(Roles = UserRole.Instructor)]
     [HttpPut("{id}")]
-    public async Task<IActionResult> Update(int courseId, int id, [FromBody] UpdateLessonDto dto)
+    public async Task<IActionResult> Update(int courseId, int id, [FromForm] UpdateLessonDto dto)
     {
         var result = await lessonService.UpdateAsync(id, dto);
         return result.IsSuccess ? Ok(result) : BadRequest(result);

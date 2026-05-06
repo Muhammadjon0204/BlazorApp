@@ -1,0 +1,286 @@
+﻿@using Domain.Constants
+@model IEnumerable<Application.DTOs.CourseDTOs.UserCourseCardDto>
+
+@{
+    ViewData["Title"] = "Курсы";
+    var courses = Model?.ToList() ?? new List<Application.DTOs.CourseDTOs.UserCourseCardDto>();
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/courses.css" asp-append-version="true"/>
+}
+
+<div class="courses-page">
+
+    <section class="courses-hero">
+        <div>
+            <span class="hero-kicker">
+                <i class="fa-solid fa-book-open-reader"></i>
+                Академия курсов
+            </span>
+
+            <h1>Библиотека курсов</h1>
+            <p>Выберите курс, фильтруйте по уровню, цене и начните обучение в удобном формате.</p>
+        </div>
+
+        <div class="hero-stats">
+            <div>
+                <strong>@courses.Count</strong>
+                <span>курсов найдено</span>
+            </div>
+            <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+    </section>
+
+    <div class="courses-layout">
+
+        <aside class="courses-filter">
+            <div class="filter-card">
+                <div class="filter-header">
+                    <h3>Фильтры</h3>
+                    <a asp-action="Index">Сбросить</a>
+                </div>
+
+                <form method="get" asp-action="Index" class="filter-form">
+
+                    <div class="filter-group">
+                        <label>Поиск</label>
+                        <div class="filter-input">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text"
+                                   name="Search"
+                                   value="@Context.Request.Query["Search"]"
+                                   placeholder="Найти курс..."/>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>Уровень</label>
+
+                        <div class="level-list">
+                            @foreach (var level in Enum.GetValues(typeof(CourseLevel)))
+                            {
+                                var isChecked = Context.Request.Query["Level"] == level.ToString();
+
+                                <div class="level-option">
+                                    <input type="radio"
+                                           name="Level"
+                                           id="level_@level"
+                                           value="@level"
+                                           @(isChecked ? "checked" : "")/>
+
+                                    <label for="level_@level">
+                                        <span class="level-dot"></span>
+                                        @level
+                                    </label>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>Цена</label>
+
+                        <div class="price-row">
+                            <div class="price-input">
+                                <span>$</span>
+                                <input type="number"
+                                       name="MinPrice"
+                                       value="@Context.Request.Query["MinPrice"]"
+                                       placeholder="От"/>
+                            </div>
+
+                            <div class="price-input">
+                                <span>$</span>
+                                <input type="number"
+                                       name="MaxPrice"
+                                       value="@Context.Request.Query["MaxPrice"]"
+                                       placeholder="До"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>Сортировка</label>
+
+                        <div class="filter-input">
+                            <i class="fa-solid fa-arrow-down-wide-short"></i>
+                            <select name="SortBy">
+                                <option value="">По умолчанию</option>
+                                <option value="price">По цене</option>
+                                <option value="createdAt">Новые курсы</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-filter">
+                        <i class="fa-solid fa-sliders"></i>
+                        Применить фильтры
+                    </button>
+                </form>
+            </div>
+        </aside>
+
+        <main class="courses-content">
+            <div class="courses-toolbar">
+                <div>
+                    <h2>Все курсы</h2>
+                    <p>Найдено: <strong>@courses.Count</strong></p>
+                </div>
+            </div>
+
+            @if (!courses.Any())
+            {
+                <div class="courses-empty">
+                    <div class="empty-icon">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+
+                    <h3>Курсы пока не найдены</h3>
+                    <p>Измени фильтры или дождись публикации новых курсов администратором.</p>
+
+                    <a asp-action="Index" class="btn-empty-reset">
+                        Сбросить фильтры
+                    </a>
+                </div>
+            }
+            else
+            {
+                <div class="course-grid">
+                    @foreach (var course in courses)
+                    {
+                        <article class="course-card-pro">
+                            <div class="course-cover">
+                                @if (!string.IsNullOrEmpty(course.ImageUrl))
+                                {
+                                    <img src="@course.ImageUrl" alt="@course.Title"/>
+                                }
+                                else
+                                {
+                                    <div class="course-cover-placeholder">
+                                        <i class="fa-solid fa-graduation-cap"></i>
+                                    </div>
+                                }
+
+                                <span class="course-level">@course.Level</span>
+                            </div>
+
+                            <div class="course-body">
+                                <div class="course-meta">
+                                    <span>@course.CategoryName</span>
+                                    <span>
+                                        <i class="fa-regular fa-circle-play"></i>
+                                        @course.LessonsCount уроков
+                                    </span>
+                                </div>
+
+                                <h3>@course.Title</h3>
+
+                                <p class="course-desc">
+                                    @(string.IsNullOrWhiteSpace(course.Description)
+                                        ? "Описание курса пока не добавлено."
+                                        : course.Description)
+                                </p>
+
+                                <div class="instructor-line">
+                                    <i class="fa-regular fa-user"></i>
+                                    <span>@course.InstructorName</span>
+                                </div>
+
+                                @if (course.IsEnrolled)
+                                {
+                                    <div class="progress-box">
+                                        <div class="progress-top">
+                                            <span>Прогресс</span>
+                                            <strong>@course.ProgressPercent%</strong>
+                                        </div>
+
+                                        <div class="progress-track">
+                                            <div class="progress-fill" style="width:@course.ProgressPercent%"></div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+
+                            <div class="course-actions">
+                                <strong class="course-price">
+                                    @(course.Price == 0 ? "FREE" : $"${course.Price}")
+                                </strong>
+
+                                <button type="button"
+                                        class="course-enroll-btn js-enroll-open"
+                                        data-course-id="@course.Id"
+                                        data-course-title="@course.Title">
+                                    Записаться
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </article>
+                    }
+                </div>
+            }
+        </main>
+    </div>
+</div>
+
+
+<div class="enroll-modal-overlay" id="enrollModal">
+    <div class="enroll-modal">
+        <button type="button" class="enroll-modal-close" id="enrollCloseBtn">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="enroll-modal-icon">
+            <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+
+        <h3>Записаться на курс?</h3>
+        <p>
+            Вы действительно хотите записаться на курс
+            <strong id="enrollCourseTitle"></strong>?
+        </p>
+
+        <form method="post" asp-controller="Enrollment" asp-action="Enroll" id="enrollForm">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="CourseId" id="enrollCourseId" />
+
+            <div class="enroll-modal-actions">
+                <button type="button" class="enroll-cancel-btn" id="enrollCancelBtn">
+                    Отмена
+                </button>
+
+                <button type="submit" class="enroll-confirm-btn">
+                    Да, записаться
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<script>
+    const enrollModal = document.getElementById('enrollModal');
+    const enrollCourseId = document.getElementById('enrollCourseId');
+    const enrollCourseTitle = document.getElementById('enrollCourseTitle');
+    const enrollCloseBtn = document.getElementById('enrollCloseBtn');
+    const enrollCancelBtn = document.getElementById('enrollCancelBtn');
+
+    document.querySelectorAll('.js-enroll-open').forEach(btn => {
+        btn.addEventListener('click', function () {
+            enrollCourseId.value = this.dataset.courseId;
+            enrollCourseTitle.textContent = `«${this.dataset.courseTitle}»`;
+            enrollModal.classList.add('show');
+        });
+    });
+
+    function closeEnrollModal() {
+        enrollModal.classList.remove('show');
+    }
+
+    enrollCloseBtn?.addEventListener('click', closeEnrollModal);
+    enrollCancelBtn?.addEventListener('click', closeEnrollModal);
+
+    enrollModal?.addEventListener('click', function (e) {
+        if (e.target === enrollModal) closeEnrollModal();
+    });
+</script>

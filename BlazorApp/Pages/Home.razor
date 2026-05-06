@@ -1,0 +1,106 @@
+﻿@page "/"
+@layout AuthLayout
+
+<PageTitle>Главная - LMS Academy</PageTitle>
+
+<section class="landing-page">
+    <div class="landing-bg"></div>
+
+    <header class="landing-header">
+        <div class="landing-brand">
+            <div class="landing-logo">🎓</div>
+            <span>OnlineCourse</span>
+        </div>
+
+        <nav class="landing-nav">
+            <a href="#features">Возможности</a>
+            <a href="#courses">Курсы</a>
+            <a href="#about">О проекте</a>
+        </nav>
+
+        <div class="landing-actions">
+            <a class="landing-login" href="/login">Войти</a>
+            <a class="landing-register" href="/register">Начать</a>
+        </div>
+    </header>
+
+    <main class="landing-hero">
+        <div class="landing-content">
+            <span class="landing-badge">Современная LMS платформа</span>
+
+            <h1>
+                Учись онлайн, проходи уроки
+                и отслеживай свой прогресс
+            </h1>
+
+            <p>
+                Платформа для студентов, инструкторов и администраторов:
+                курсы, уроки, видео, материалы, прогресс и личный кабинет.
+            </p>
+
+            <div class="landing-hero-actions">
+                <a class="primary-btn" href="/register">Создать аккаунт</a>
+                <a class="secondary-btn" href="/login">У меня уже есть аккаунт</a>
+            </div>
+
+            <div class="landing-stats">
+                <div>
+                    <strong>3</strong>
+                    <span>панели</span>
+                </div>
+                <div>
+                    <strong>24/7</strong>
+                    <span>доступ</span>
+                </div>
+                <div>
+                    <strong>100%</strong>
+                    <span>progress tracking</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="landing-preview">
+            <div class="preview-card preview-main">
+                <div class="preview-top">
+                    <span></span><span></span><span></span>
+                </div>
+
+                <div class="preview-title">Student Dashboard</div>
+
+                <div class="preview-progress">
+                    <div>
+                        <small>Progress</small>
+                        <b>68%</b>
+                    </div>
+                    <div class="progress-line">
+                        <span></span>
+                    </div>
+                </div>
+
+                <div class="preview-course">
+                    <div class="course-icon">▶</div>
+                    <div>
+                        <b>ASP.NET Core MVC</b>
+                        <small>12 lessons available</small>
+                    </div>
+                </div>
+
+                <div class="preview-course">
+                    <div class="course-icon purple">📚</div>
+                    <div>
+                        <b>Blazor WebAssembly</b>
+                        <small>Continue learning</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="floating-card top">
+                Instructor Panel
+            </div>
+
+            <div class="floating-card bottom">
+                Admin Control
+            </div>
+        </div>
+    </main>
+</section>

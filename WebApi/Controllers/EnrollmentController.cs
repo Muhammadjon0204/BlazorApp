@@ -16,6 +16,11 @@ public class EnrollmentController(IEnrollmentService enrollmentService) : Contro
     [HttpPost]
     public async Task<IActionResult> Enroll([FromBody] AddEnrollmentDto dto)
     {
+        var studentId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+
+        dto.StudentId = studentId;
+
+
         var result = await enrollmentService.EnrollAsync(dto);
         return result.IsSuccess ? Ok(result) : BadRequest(result);
     }
@@ -40,8 +45,10 @@ public class EnrollmentController(IEnrollmentService enrollmentService) : Contro
     [HttpGet("my")]
     public async Task<IActionResult> GetMy()
     {
-        var studentId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
-        var result = await enrollmentService.GetByStudentIdAsync(studentId);
+        var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+
+        var result = await enrollmentService.GetByUserIdAsync(userId);
+
         return result.IsSuccess ? Ok(result) : BadRequest(result);
     }
 }

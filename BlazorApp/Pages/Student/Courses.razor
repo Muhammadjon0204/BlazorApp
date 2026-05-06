@@ -1,0 +1,233 @@
+﻿@page "/student/courses"
+@layout StudentLayout
+
+@using BlazorApp.Models.Courses
+@using BlazorApp.ApiServices.Courses
+@using BlazorApp.ApiServices.Enrollments
+@inject CourseApiService CourseApi
+@inject EnrollmentApiService EnrollmentApi
+@inject NavigationManager Navigation
+
+<PageTitle>Все курсы - LMS Academy</PageTitle>
+
+<section class="courses-page">
+    <div class="courses-header">
+        <div>
+            <span class="page-kicker">Каталог обучения</span>
+            <h1>Доступные курсы</h1>
+            <p>Выберите курс, изучите детали и начните обучение.</p>
+        </div>
+    </div>
+
+    <div class="courses-toolbar">
+        <input class="course-search"
+               placeholder="Поиск курса..."
+               @bind="_search"
+               @bind:event="oninput" />
+
+        <select class="course-filter" @bind="_level">
+            <option value="all">Все уровни</option>
+            <option value="0">Beginner</option>
+            <option value="1">Intermediate</option>
+            <option value="2">Advanced</option>
+        </select>
+
+        <button class="course-filter-btn" @onclick="LoadCoursesAsync">
+            Найти
+        </button>
+    </div>
+
+    @if (_isLoading)
+    {
+        <div class="course-state">Загрузка курсов...</div>
+    }
+    else if (!string.IsNullOrWhiteSpace(_message))
+    {
+        <div class="course-alert">@_message</div>
+    }
+    else if (_courses.Count == 0)
+    {
+        <div class="course-state">Пока нет доступных курсов.</div>
+    }
+    else
+    {
+        <div class="course-grid">
+            @foreach (var course in _courses)
+            {
+                <article class="course-card">
+                    <div class="course-image">
+                        @if (HasImage(course.ImageUrl))
+                        {
+                            <img src="@BuildImageUrl(course.ImageUrl)"
+                                 alt="@course.Title"
+                                 @onerror="() => course.ImageUrl = null" />
+                        }
+                        else
+                        {
+                            <div class="course-fallback">
+                                <div class="fallback-orb">
+                                    <span>@GetCourseInitials(course.Title)</span>
+                                </div>
+
+                                <div class="fallback-lines">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+                            </div>
+                        }
+
+                        <span class="course-level">@course.Level</span>
+                    </div>
+
+                    <div class="course-body">
+                        <div class="course-meta">
+                            <span>@course.CategoryName</span>
+                            <span>@course.LessonsCount уроков</span>
+                        </div>
+
+                        <h3>@course.Title</h3>
+
+                        <p>
+                            @(string.IsNullOrWhiteSpace(course.Description)
+                                ? "Описание курса пока не добавлено."
+                                : course.Description)
+                        </p>
+
+                        <div class="course-instructor">
+                            <span>Инструктор</span>
+                            <strong>@course.InstructorName</strong>
+                        </div>
+
+                        @if (course.IsEnrolled)
+                        {
+                            <div class="course-progress">
+                                <div>
+                                    <span>Ваш прогресс</span>
+                                    <b>@course.ProgressPercent%</b>
+                                </div>
+                                <div class="course-progress-line">
+                                    <span style="width:@course.ProgressPercent%"></span>
+                                </div>
+                            </div>
+                        }
+
+                        <div class="course-footer">
+                            <strong class="course-price">
+                                @(course.Price <= 0 ? "Бесплатно" : $"{course.Price} сомонӣ")
+                            </strong>
+
+                            <div class="course-actions">
+                                <button class="details-btn" @onclick="() => OpenDetails(course.Id)">
+                                    Подробнее
+                                </button>
+
+                                @if (course.IsEnrolled)
+                                {
+                                    <button class="learn-btn" @onclick="() => OpenLessons(course.Id)">
+                                        К урокам
+                                    </button>
+                                }
+                                else
+                                {
+                                    <button class="enroll-btn" @onclick="() => EnrollAsync(course.Id)">
+                                        Записаться
+                                    </button>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            }
+        </div>
+    }
+</section>
+
+@code {
+    private List<UserCourseCardDto> _courses = new();
+    private bool _isLoading;
+    private string? _message;
+    private string? _search;
+    private string _level = "all";
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadCoursesAsync();
+    }
+
+    private async Task LoadCoursesAsync()
+    {
+        _isLoading = true;
+        _message = null;
+
+        var result = await CourseApi.GetAvailableCoursesAsync(_search, _level);
+
+        if (result == null || !result.IsSuccess || result.Data == null)
+        {
+            _message = result?.Message ?? result?.Error ?? "Не удалось загрузить курсы.";
+            _courses = new();
+        }
+        else
+        {
+            _courses = result.Data;
+        }
+
+        _isLoading = false;
+    }
+
+    private static bool HasImage(string? imageUrl)
+    {
+        return !string.IsNullOrWhiteSpace(imageUrl);
+    }
+
+    private static string GetCourseInitials(string title)
+    {
+        if (string.IsNullOrWhiteSpace(title))
+            return "OC";
+
+        var parts = title.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+
+        if (parts.Length == 1)
+            return parts[0].Length >= 2
+                ? parts[0][..2].ToUpper()
+                : parts[0].ToUpper();
+
+        return $"{parts[0][0]}{parts[1][0]}".ToUpper();
+    }
+    
+    private async Task EnrollAsync(int courseId)
+    {
+        _message = null;
+
+        var result = await EnrollmentApi.EnrollAsync(courseId);
+
+        if (result == null || !result.IsSuccess)
+        {
+            _message = result?.Message ?? result?.Error ?? "Не удалось записаться на курс.";
+            return;
+        }
+
+        await LoadCoursesAsync();
+    }
+
+    private void OpenDetails(int courseId)
+    {
+        Navigation.NavigateTo($"/student/courses/{courseId}");
+    }
+
+    private void OpenLessons(int courseId)
+    {
+        Navigation.NavigateTo($"/student/my-lessons/{courseId}");
+    }
+
+    private static string BuildImageUrl(string imageUrl)
+    {
+        if (string.IsNullOrWhiteSpace(imageUrl))
+            return "";
+
+        if (imageUrl.StartsWith("http", StringComparison.OrdinalIgnoreCase))
+            return imageUrl;
+
+        return $"http://localhost:5260/{imageUrl.TrimStart('/')}";
+    }
+}

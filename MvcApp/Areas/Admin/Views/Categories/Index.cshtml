@@ -1,0 +1,235 @@
+﻿@model List<Application.DTOs.CategoryDTOs.GetCategoryDto>
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Категории";
+}
+
+<div class="admin-page-head">
+    <div>
+        <h2>Категории курсов</h2>
+        <p>Создавайте и управляйте направлениями обучения.</p>
+    </div>
+
+    <button type="button" class="admin-btn-primary" onclick="openCategoryCreateModal()">
+        <i class="fa-solid fa-plus"></i>
+        Добавить категорию
+    </button>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="admin-alert success">
+        <i class="fa-solid fa-circle-check"></i>
+        @TempData["Success"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="admin-alert error">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        @TempData["Error"]
+    </div>
+}
+
+<div class="admin-table-card">
+    @if (!Model.Any())
+    {
+        <div class="admin-empty">
+            <div class="admin-empty-icon">
+                <i class="fa-solid fa-layer-group"></i>
+            </div>
+
+            <h3>Категорий пока нет</h3>
+            <p>Добавьте первую категорию, чтобы потом привязывать к ней курсы.</p>
+
+            <button type="button" class="admin-btn-primary" onclick="openCategoryCreateModal()">
+                <i class="fa-solid fa-plus"></i>
+                Создать категорию
+            </button>
+        </div>
+    }
+    else
+    {
+        <table class="admin-table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Название</th>
+                <th>Описание</th>
+                <th class="text-right">Действия</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            @foreach (var category in Model)
+            {
+                <tr>
+                    <td>
+                        <span class="admin-id">#@category.Id</span>
+                    </td>
+
+                    <td>
+                        <div class="admin-main-cell">
+                            <div class="admin-cell-icon">
+                                <i class="fa-solid fa-layer-group"></i>
+                            </div>
+
+                            <div>
+                                <strong>@category.Name</strong>
+                                <small>Категория обучения</small>
+                            </div>
+                        </div>
+                    </td>
+
+                    <td>
+                        <span class="admin-muted-text">
+                            @(string.IsNullOrWhiteSpace(category.Description)
+                                ? "Описание не добавлено"
+                                : category.Description)
+                        </span>
+                    </td>
+
+                    <td>
+                        <div class="admin-actions">
+                            <button type="button"
+                                    class="admin-icon-btn edit js-edit-category"
+                                    data-id="@category.Id"
+                                    data-name="@category.Name"
+                                    data-description="@category.Description"
+                                    title="Редактировать">
+                                <i class="fa-solid fa-pen"></i>
+                            </button>
+
+                            <form asp-area="Admin"
+                                  asp-controller="Categories"
+                                  asp-action="Delete"
+                                  asp-route-id="@category.Id"
+                                  method="post"
+                                  onsubmit="return confirm('Удалить категорию «@category.Name»?');">
+                                @Html.AntiForgeryToken()
+
+                                <button type="submit"
+                                        class="admin-icon-btn delete"
+                                        title="Удалить">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    }
+</div>
+
+<div class="admin-modal-overlay" id="categoryModal">
+    <div class="admin-modal">
+        <button type="button" class="admin-modal-close" onclick="closeCategoryModal()">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="admin-modal-head">
+            <div class="admin-modal-icon">
+                <i class="fa-solid fa-layer-group"></i>
+            </div>
+
+            <div>
+                <h3 id="categoryModalTitle">Добавить категорию</h3>
+                <p>Заполните название и описание категории.</p>
+            </div>
+        </div>
+
+        <form id="categoryForm" method="post">
+            @Html.AntiForgeryToken()
+
+            <div class="admin-form-group">
+                <label for="categoryName">Название</label>
+                <input type="text"
+                       name="Name"
+                       id="categoryName"
+                       required
+                       maxlength="100"
+                       placeholder="Например: Backend Development"/>
+            </div>
+
+            <div class="admin-form-group">
+                <label for="categoryDescription">Описание</label>
+                <textarea name="Description"
+                          id="categoryDescription"
+                          rows="4"
+                          maxlength="500"
+                          placeholder="Короткое описание категории..."></textarea>
+            </div>
+
+            <div class="admin-modal-actions">
+                <button type="button" class="admin-btn-ghost" onclick="closeCategoryModal()">
+                    Отмена
+                </button>
+
+                <button type="submit" class="admin-btn-primary">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    Сохранить
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const categoryModal = document.getElementById('categoryModal');
+        const categoryForm = document.getElementById('categoryForm');
+        const categoryTitle = document.getElementById('categoryModalTitle');
+        const categoryName = document.getElementById('categoryName');
+        const categoryDescription = document.getElementById('categoryDescription');
+
+        function openCategoryCreateModal() {
+            categoryTitle.textContent = 'Добавить категорию';
+            categoryForm.action = '/Admin/Categories/Create';
+            categoryName.value = '';
+            categoryDescription.value = '';
+            categoryModal.classList.add('show');
+
+            setTimeout(() => categoryName.focus(), 100);
+        }
+
+        function openCategoryEditModal(id, name, description) {
+            categoryTitle.textContent = 'Редактировать категорию';
+            categoryForm.action = `/Admin/Categories/Edit/${id}`;
+            categoryName.value = name || '';
+            categoryDescription.value = description || '';
+            categoryModal.classList.add('show');
+
+            setTimeout(() => categoryName.focus(), 100);
+        }
+
+        function closeCategoryModal() {
+            categoryModal.classList.remove('show');
+        }
+
+        document.querySelectorAll('.js-edit-category').forEach(button => {
+            button.addEventListener('click', function () {
+                openCategoryEditModal(
+                    this.dataset.id,
+                    this.dataset.name,
+                    this.dataset.description
+                );
+            });
+        });
+
+        categoryModal?.addEventListener('click', function (e) {
+            if (e.target === categoryModal) {
+                closeCategoryModal();
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                closeCategoryModal();
+            }
+        });
+    </script>
+}
